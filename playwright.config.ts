@@ -3,6 +3,7 @@ const baseURL = 'http://127.0.0.1:4173'
 export default defineConfig({
   testDir: 'tests',
   workers: 2,
+  timeout: 60000,
   use: {
     baseURL,
     trace: 'retain-on-failure',

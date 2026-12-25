@@ -4,13 +4,21 @@ import { avatars, gameIds, worlds, type GameId, type Profile, type Avatar } from
 import { Pic } from './Pic'
 import s from './Adventure.module.css'
 
-export function Welcome({ start, returning }: { start: () => void; returning: boolean }) {
+export function Welcome({
+  start,
+  returning,
+  busy,
+}: {
+  start: () => void
+  returning: boolean
+  busy: boolean
+}) {
   return (
     <section className={s.welcome}>
       <h1>
         <img alt="Petualangan Cilik" src="/art/logo.webp" />
       </h1>
-      <button className={s.start} onClick={start}>
+      <button className={s.start} disabled={busy} onClick={start}>
         <Play fill="currentColor" strokeWidth={3} />
         {returning ? 'Lanjut Main' : 'Mulai Main'}
       </button>

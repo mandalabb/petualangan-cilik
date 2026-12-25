@@ -12,4 +12,6 @@
 
 6. Selesai — seluruh layar terhubung. npm run check lulus dengan 20 uji dan build PWA (52 berkas precache).
 
-Sedang dikerjakan — Playwright, pemeriksaan visual, pemulihan JSON dan offline.
+7. Selesai — Playwright awal 12/12 pada Chromium desktop, tablet dan HP. Pemeriksaan visual pembuka, profil, peta dan apel pada enam ukuran. Audio Inggris kini memakai MP3 lokal. Tombol mulai menunggu pembacaan profil.
+
+Sedang dikerjakan — uji ulang setelah perubahan audio, dokumentasi akhir dan verifikasi Git.

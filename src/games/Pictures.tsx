@@ -1,7 +1,7 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Volume2 } from 'lucide-react'
 import { useRounds, type GameProps } from '../core/engine'
-import { pronounce, stopSpeech } from '../core/audio'
+import { playWord } from '../core/audio'
 import { Pic } from '../ui/Pic'
 import { Round } from './Round'
 import { quiz, words, sky } from './bank'
@@ -13,10 +13,13 @@ export function English(props: GameProps) {
   const { entry, options } = round.item
   const [word, , translation] = entry
   const { sound, paused } = props
+  const audio = useRef<HTMLAudioElement>(null)
   useEffect(() => {
-    if (sound && !paused && !fallback) pronounce(word, () => setFallback(true))
-    return stopSpeech
-  }, [word, sound, paused, fallback])
+    const player = audio.current
+    if (!player) return
+    if (sound && !paused) playWord(player)
+    return () => player.pause()
+  }, [word, sound, paused])
   return (
     <Round
       round={round}
@@ -24,8 +27,21 @@ export function English(props: GameProps) {
       fact={word + ' berarti ' + translation + '.'}
     >
       <h3>Pilih gambar yang cocok</h3>
+      {sound && (
+        <audio
+          ref={audio}
+          key={word}
+          src={'/words/' + word + '.mp3'}
+          onError={() => setFallback(true)}
+          onCanPlay={() => setFallback(false)}
+        />
+      )}
       {sound && !fallback ? (
-        <button className={s.listen} onClick={() => pronounce(word, () => setFallback(true))}>
+        <button
+          className={s.listen}
+          aria-label="Dengarkan lagi"
+          onClick={() => audio.current && playWord(audio.current)}
+        >
           <Volume2 />
           <span lang="en">{word}</span>
         </button>

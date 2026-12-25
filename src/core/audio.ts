@@ -17,28 +17,10 @@ export function pop() {
   }
 }
 
-export function stopSpeech() {
-  window.speechSynthesis?.cancel()
-}
-export function pronounce(word: string, unavailable: () => void) {
-  try {
-    const voice = window.speechSynthesis
-      ?.getVoices()
-      .find((v) => v.localService && /^en[-_]/i.test(v.lang))
-    if (!voice) {
-      unavailable()
-      return
-    }
-    stopSpeech()
-    const speech = new SpeechSynthesisUtterance(word)
-    speech.voice = voice
-    speech.lang = voice.lang
-    speech.rate = 0.8
-    speech.onerror = (event) => {
-      if (!['canceled', 'interrupted'].includes(event.error)) unavailable()
-    }
-    window.speechSynthesis.speak(speech)
-  } catch {
-    unavailable()
-  }
+// Autoplay can be blocked on mobile. The visible word stays tappable for replay.
+export function playWord(audio: HTMLAudioElement) {
+  audio.currentTime = 0
+  void audio.play().catch(() => {
+    /* Text remains available even if playback is blocked. */
+  })
 }

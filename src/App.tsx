@@ -15,7 +15,7 @@ import { Welcome, ProfileForm, WorldMap } from './ui/Adventure'
 import { Modal, Briefing, Settings, Parent } from './ui/Controls'
 import { Pic } from './ui/Pic'
 import { games } from './games/registry'
-import { pop, stopSpeech } from './core/audio'
+import { pop } from './core/audio'
 import { createProgress, reward, totalStars, type Progress } from './core/progress'
 import { progressStore, preferences, savePreferences, type Preferences } from './core/storage'
 import { worlds, type GameId } from './core/worlds'
@@ -64,7 +64,6 @@ export function App() {
     window.scrollTo(0, 0)
   }, [screen, panel])
   function change(next: Preferences) {
-    if (!next.sound) stopSpeech()
     if (next.sound && !prefs.sound) pop()
     if (!savePreferences(next)) setMessage('Pengaturan hanya berlaku sementara.')
     setPrefs(next)
@@ -149,6 +148,7 @@ export function App() {
       {screen === 'home' && (
         <Welcome
           returning={!!data}
+          busy={busy}
           start={() => {
             if (busy) return
             if (prefs.sound) pop()
