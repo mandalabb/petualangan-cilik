@@ -96,6 +96,7 @@
   font-size: 15px;
 }
 .notice {
+  pointer-events: none;
   position: fixed;
   bottom: 10px;
   left: 50%;

@@ -210,3 +210,50 @@ test('audio Inggris lokal bisa diputar ulang tanpa internet', async ({ page: p, 
   await expect(p.locator('audio')).toHaveCount(0)
   await expect(p.locator('[lang=en]')).toHaveText(word)
 })
+
+test('masih dapat bermain dan mencadangkan saat IndexedDB diblokir', async ({ page: p }) => {
+  await p.addInitScript(() => {
+    Object.defineProperty(window, 'indexedDB', {
+      get() {
+        throw new DOMException('Blocked', 'SecurityError')
+      },
+    })
+  })
+  await profile(p)
+  await expect(p.getByText(/Penyimpanan tidak tersedia/)).toBeVisible()
+  await start(p, 'Kampung Angka')
+  for (let i = 0; i < 4; i++) {
+    await click(p, String(await p.getByAltText('Apel', { exact: true }).count()))
+    if (i < 3) await click(p, 'Lanjut')
+  }
+  await result(p, 1)
+  await click(p, 'Orang Tua')
+  const download = p.waitForEvent('download')
+  await click(p, 'Cadangkan')
+  expect(await (await download).failure()).toBeNull()
+  await p.reload()
+  await expect(button(p, 'Mulai Main')).toBeEnabled()
+})
+
+test('memulihkan cadangan lama saat belum ada profil', async ({ page: p }) => {
+  await p.goto('/')
+  await click(p, 'Orang Tua')
+  const old = {
+    version: 1,
+    profile: { name: 'Bima', avatar: '🐵' },
+    completions: { planet: 4, apple: 2 },
+  }
+  await p
+    .locator('input[type=file]')
+    .setInputFiles({
+      name: 'lama.json',
+      mimeType: 'application/json',
+      buffer: Buffer.from(JSON.stringify(old)),
+    })
+  await click(p, 'Ya, pulihkan')
+  await expect(p.getByLabel('Total bintang')).toHaveText('6')
+  await p.reload()
+  await click(p, 'Lanjut Main')
+  await click(p, 'Orang Tua')
+  await expect(p.getByText('Bima · 6 bintang')).toBeVisible()
+})

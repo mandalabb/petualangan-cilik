@@ -79,7 +79,10 @@ export function App() {
     try {
       const result = volatile ? update(data) : await progressStore(update)
       setData(result)
-      if (panel === 'parent') setMessage('Cadangan berhasil dipulihkan.')
+      if (panel === 'parent')
+        setMessage(
+          volatile ? 'Cadangan dipulihkan untuk sesi ini saja.' : 'Cadangan berhasil dipulihkan.',
+        )
       if (prefs.sound) pop()
       go(next)
     } catch {
@@ -95,7 +98,7 @@ export function App() {
   const Game = games[id]
   const playing = screen === 'play'
   const parentButton = (
-    <button aria-label="Orang Tua" onClick={() => setPanel('parent')}>
+    <button aria-label="Orang Tua" disabled={busy} onClick={() => setPanel('parent')}>
       <UsersRound />
       <span>Orang Tua</span>
     </button>

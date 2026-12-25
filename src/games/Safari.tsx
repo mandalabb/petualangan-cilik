@@ -56,7 +56,7 @@ function Pairs({
                 setMessage('Pilih pasangannya di kanan.')
               }}
             >
-              <Pic icon={a.icon} size="2.7em" />
+              <span className={s.animal} style={{ backgroundPosition: a.position }} />
               {matched.includes(a) && <b>{matched.indexOf(a) + 1}</b>}
             </button>
           ))}

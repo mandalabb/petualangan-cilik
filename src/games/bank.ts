@@ -44,7 +44,7 @@ export function quiz(bank: string[][], length: number) {
 export const animals = [
   {
     name: 'Orangutan',
-    icon: '🦧',
+    position: 'left',
     habitat: 'Pohon tinggi',
     home: '🌳',
     food: 'Buah',
@@ -57,7 +57,7 @@ export const animals = [
   },
   {
     name: 'Harimau sumatra',
-    icon: '🐅',
+    position: 'center',
     habitat: 'Lantai hutan',
     home: '🌿',
     food: 'Daging',
@@ -70,7 +70,7 @@ export const animals = [
   },
   {
     name: 'Penyu hijau',
-    icon: '🐢',
+    position: 'right',
     habitat: 'Laut',
     home: '🌊',
     food: 'Lamun',

@@ -14,4 +14,6 @@
 
 7. Selesai — Playwright awal 12/12 pada Chromium desktop, tablet dan HP. Pemeriksaan visual pembuka, profil, peta dan apel pada enam ukuran. Audio Inggris kini memakai MP3 lokal. Tombol mulai menunggu pembacaan profil.
 
-Sedang dikerjakan — uji ulang setelah perubahan audio, dokumentasi akhir dan verifikasi Git.
+8. Selesai — 15/15 uji Playwright setelah penambahan audio offline. Penyimpanan kini menangani pembukaan terblokir dan transaksi gagal. Safari memakai ilustrasi satwa khusus. npm ci lulus.
+
+Sedang dikerjakan — verifikasi build terbaru, dua skenario penyimpanan tambahan pada tiap perangkat dan panduan penggunaan.

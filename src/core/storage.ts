@@ -6,11 +6,26 @@ export function progressStore(change?: (current?: Progress) => Progress) {
     const request = indexedDB.open('petualangan-cilik', 1)
     request.onupgradeneeded = () => request.result.createObjectStore('profiles')
     request.onerror = () => reject(request.error)
-    request.onblocked = () => reject(Error('Tutup tab lainnya.'))
+    let blocked = false
+    request.onblocked = () => {
+      blocked = true
+      reject(Error('Tutup tab lainnya.'))
+    }
     request.onsuccess = () => {
       const db = request.result
-      const tx = db.transaction('profiles', change ? 'readwrite' : 'readonly')
-      db.close()
+      if (blocked) {
+        db.close()
+        return
+      }
+      let tx: IDBTransaction
+      try {
+        tx = db.transaction('profiles', change ? 'readwrite' : 'readonly')
+      } catch (error) {
+        reject(error)
+        return
+      } finally {
+        db.close()
+      }
       const store = tx.objectStore('profiles')
       const read = store.get('child')
       let result: Progress | undefined
