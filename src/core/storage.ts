@@ -1,0 +1,67 @@
+import { migrate, type Progress } from './progress'
+
+// Read, update and validate in a single transaction, even when two tabs are open.
+export function progressStore(change?: (current?: Progress) => Progress) {
+  return new Promise<Progress | undefined>((resolve, reject) => {
+    const request = indexedDB.open('petualangan-cilik', 1)
+    request.onupgradeneeded = () => request.result.createObjectStore('profiles')
+    request.onerror = () => reject(request.error)
+    request.onblocked = () => reject(Error('Tutup tab lainnya.'))
+    request.onsuccess = () => {
+      const db = request.result
+      const tx = db.transaction('profiles', change ? 'readwrite' : 'readonly')
+      db.close()
+      const store = tx.objectStore('profiles')
+      const read = store.get('child')
+      let result: Progress | undefined
+      read.onsuccess = () => {
+        try {
+          result = read.result === undefined ? undefined : migrate(read.result)
+          if (change) {
+            result = migrate(change(result))
+            store.put(result, 'child')
+          }
+        } catch (error) {
+          tx.abort()
+          reject(error)
+        }
+      }
+      tx.onabort = () => reject(tx.error)
+      tx.oncomplete = () => resolve(result)
+    }
+  })
+}
+
+export const limits = [0, 5, 10, 15, 20, 30]
+export type Preferences = { sound: boolean; reduced: boolean; minutes: number }
+export function preferences(): Preferences {
+  const defaults = { sound: true, reduced: false, minutes: 15 }
+  try {
+    const value = JSON.parse(localStorage.getItem('pc-settings') ?? '{}')
+    return {
+      sound: value.sound !== false,
+      reduced: value.reduced === true,
+      minutes: limits.includes(value.minutes) ? value.minutes : defaults.minutes,
+    }
+  } catch {
+    return defaults
+  }
+}
+export function savePreferences(prefs: Preferences) {
+  try {
+    localStorage.setItem('pc-settings', JSON.stringify(prefs))
+    return true
+  } catch {
+    return false
+  }
+}
+export function downloadBackup(data: Progress) {
+  const url = URL.createObjectURL(
+    new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }),
+  )
+  const link = document.createElement('a')
+  link.href = url
+  link.download = 'petualangan-cilik-' + new Date().toISOString().slice(0, 10) + '.json'
+  link.click()
+  setTimeout(() => URL.revokeObjectURL(url), 1000)
+}

@@ -6,4 +6,6 @@
 
 3. Selesai — komponen pembuka, profil, avatar, peta dua orientasi, lima wilayah, ikon PWA 192 dan 512 px. Typecheck dan lint lulus. Belum ada uji interaksi.
 
-Sedang dikerjakan — mesin sesi, reward dan penyimpanan.
+4. Selesai — engine ronde, bintang, IndexedDB, preferensi, migrasi, audio. Typecheck, lint dan 11 uji Vitest lulus termasuk transaksi bersamaan dan rollback.
+
+Sedang dikerjakan — lima permainan dan bank soal. Integrasi dan uji browser menyusul.
