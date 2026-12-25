@@ -1,3 +1,4 @@
+import { defaultMix, type Mix } from './audio'
 import { migrate, type Progress } from './progress'
 
 // Read, update and validate in a single transaction, even when two tabs are open.
@@ -48,12 +49,15 @@ export function progressStore(change?: (current?: Progress) => Progress) {
 }
 
 export const limits = [0, 5, 10, 15, 20, 30]
-export type Preferences = { sound: boolean; reduced: boolean; minutes: number }
+export type Preferences = Mix & { reduced: boolean; minutes: number }
 export function preferences(): Preferences {
-  const defaults = { sound: true, reduced: false, minutes: 15 }
+  const defaults = { ...defaultMix, reduced: false, minutes: 15 }
   try {
     const value = JSON.parse(localStorage.getItem('pc-settings') ?? '{}')
+    const volume = (key: 'master' | 'music' | 'effects' | 'voice') =>
+      typeof value[key] === 'number' && value[key] >= 0 && value[key] <= 1 ? value[key] : defaults[key]
     return {
+      master: volume('master'), music: volume('music'), effects: volume('effects'), voice: volume('voice'),
       sound: value.sound !== false,
       reduced: value.reduced === true,
       minutes: limits.includes(value.minutes) ? value.minutes : defaults.minutes,

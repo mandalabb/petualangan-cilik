@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { pop } from './audio'
+import { effect } from './audio'
 
 export type GameProps = { level: number; sound: boolean; paused: boolean; finish: () => void }
 export function shuffle<T>(input: readonly T[]) {
@@ -22,7 +22,7 @@ export function useRounds<T>(make: () => T[], { sound, finish }: GameProps) {
   const last = index === rounds.length - 1
   function answer(ok: boolean) {
     if (correct) return
-    if (ok && sound) pop()
+    if (sound) effect(ok ? 'correct' : 'retry')
     setState(ok ? 'correct' : 'retry')
   }
   function next() {

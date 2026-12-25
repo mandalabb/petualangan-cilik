@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { Gem } from 'lucide-react'
 import { makeDeck } from './bank'
 import { Pic } from '../ui/Pic'
-import { pop } from '../core/audio'
+import { effect } from '../core/audio'
 import type { GameProps } from '../core/engine'
 import s from './Games.module.css'
 
@@ -18,11 +18,15 @@ export function Memory({ level, sound, finish, paused }: GameProps) {
   }, [paused, open])
   function flip(index: number) {
     if (open.length === 2 || matched.includes(index) || open.includes(index)) return
+    if (sound) effect('card')
     if (open.length === 1 && deck[open[0]] === deck[index]) {
       setMatched([...matched, ...open, index])
-      if (sound) pop()
+      if (sound) effect('correct')
       setOpen([])
-    } else setOpen([...open, index])
+    } else {
+      if (sound && open.length) effect('retry')
+      setOpen([...open, index])
+    }
   }
   return (
     <>

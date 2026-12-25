@@ -1,3 +1,4 @@
+import { narrate } from '../core/audio'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Download, Upload, Star, Play, X, Volume2, Wind, Timer } from 'lucide-react'
 import { gameIds, worlds, type GameId } from '../core/worlds'
@@ -87,6 +88,13 @@ export function Settings({ prefs, change }: SettingsProps) {
             {prefs[key] ? 'Aktif' : 'Mati'}
           </button>
         </div>
+      ))}
+      {(['master', 'music', 'effects', 'voice'] as const).map((key, i) => (
+        <label className={s.setting} key={key}>
+          {['Volume utama', 'Musik', 'Efek suara', 'Narasi'][i]}
+          <input type="range" min="0" max="1" step=".05" value={prefs[key]}
+            onChange={e => change({ ...prefs, [key]: Number(e.target.value) })} />
+        </label>
       ))}
       <Limit prefs={prefs} change={change} />
       <small>Waktu dihitung saat bermain. Setelah jeda, kamu bisa melanjutkan permainan.</small>
@@ -194,11 +202,14 @@ export function Parent({
 export function Briefing({ id, start }: { id: GameId; start: (n: number) => void }) {
   const world = worlds[id]
   const [level, setLevel] = useState(0)
+  const [voiceMissing, setVoiceMissing] = useState(false)
   return (
     <>
       <Pic icon={world.icon} size="90px" />
       <h2>{world.game}</h2>
       <p>{world.intro}</p>
+      <button onClick={() => setVoiceMissing(!narrate(world.intro))}><Volume2 /> Dengarkan petunjuk</button>
+      {voiceMissing && <small role="status">Suara Indonesia lokal belum tersedia. Petunjuk bisa dibaca di atas.</small>}
       {'levels' in world && (
         <div className={s.actions}>
           {world.levels.map((name, i) => (

@@ -44,3 +44,8 @@ Skenario browser mencakup pembuatan dan perubahan profil, avatar, lima permainan
 Wrangler kini memanggil `npm run build` sebelum membaca aset. Verifikasi pada salinan Git bersih tanpa `dist` menggunakan `npm ci --offline` dari cache dan Wrangler 4.177.0 dengan `deploy --dry-run` berhasil membuat `dist/index.html` dan membaca 69 berkas. Pemeriksaan tipe, lint, build, 20/20 uji unit dan 21/21 uji Playwright lulus kembali.
 
 Konfigurasi hanya berlaku jika Cloudflare mengambil cabang dan direktori yang memuat aplikasi. Cabang `main` saat verifikasi masih berisi dokumentasi. Belum ada perubahan pengaturan Cloudflare, penggabungan ke main atau deployment produksi.
+
+## Alpha v0.3
+
+1. Baseline `f441a3f` dari cabang Alpha v0.1. Instalasi bersih, tipe, lint, 20 uji unit dan build lulus. Audit awal menemukan empat entri moderat pada rantai build PWA.
+2. Mixer, efek, audio berdasarkan layar, narasi lokal jika tersedia, dan transisi dengan reduced motion. Musik pembuka orisinal terkompresi. Musik lain mengikuti ketersediaan manifest.

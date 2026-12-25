@@ -15,7 +15,7 @@ import { Welcome, ProfileForm, WorldMap } from './ui/Adventure'
 import { Modal, Briefing, Settings, Parent } from './ui/Controls'
 import { Pic } from './ui/Pic'
 import { games } from './games/registry'
-import { pop } from './core/audio'
+import { activateAudio, audioScene, configureAudio, effect, pop, syncAudioVisibility } from './core/audio'
 import { createProgress, reward, totalStars, type Progress } from './core/progress'
 import { progressStore, preferences, savePreferences, type Preferences } from './core/storage'
 import { worlds, type GameId } from './core/worlds'
@@ -63,6 +63,12 @@ export function App() {
   useEffect(() => {
     window.scrollTo(0, 0)
   }, [screen, panel])
+  useEffect(() => configureAudio(prefs), [prefs])
+  useEffect(() => audioScene(screen === 'play' ? id : 'home'), [screen, id])
+  useEffect(() => {
+    document.addEventListener('visibilitychange', syncAudioVisibility)
+    return () => document.removeEventListener('visibilitychange', syncAudioVisibility)
+  }, [])
   function change(next: Preferences) {
     if (next.sound && !prefs.sound) pop()
     if (!savePreferences(next)) setMessage('Pengaturan hanya berlaku sementara.')
@@ -71,6 +77,7 @@ export function App() {
   function go(next: Screen) {
     if (panel === 'break') resetTime()
     setPanel(undefined)
+    effect('navigation')
     setScreen(next)
   }
   async function save(update: (current?: Progress) => Progress, next: Screen) {
@@ -105,7 +112,10 @@ export function App() {
   )
   const settings = { prefs, change }
   return (
-    <main className={s.app} data-reduced={prefs.reduced} data-screen={screen}>
+    <main onClickCapture={event => {
+      activateAudio()
+      if ((event.target as Element).closest('button')) effect('tap')
+    }} className={s.app} data-reduced={prefs.reduced} data-screen={screen}>
       <header className={s.header}>
         {screen === 'home' ? (
           parentButton
