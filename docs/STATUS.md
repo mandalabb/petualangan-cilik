@@ -2,4 +2,6 @@
 
 1. Selesai — pemeriksaan repositori kosong dan panduan dasar. Belum ada kode untuk diuji.
 
-Sedang dikerjakan — inisialisasi React dan Vite. Berikutnya peta, penyimpanan, lima permainan, integrasi, pengujian dan review.
+2. Selesai — instalasi, konfigurasi Vite, React, TypeScript strict, Vitest, Playwright, PWA, Workers Static Assets. Typecheck dan lint konfigurasi lulus. Build dan pengujian aplikasi menunggu integrasi.
+
+Sedang dikerjakan — antarmuka dan navigasi. Selanjutnya progres, permainan dan pengujian.
