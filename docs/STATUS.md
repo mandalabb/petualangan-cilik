@@ -16,4 +16,25 @@
 
 8. Selesai — 15/15 uji Playwright setelah penambahan audio offline. Penyimpanan kini menangani pembukaan terblokir dan transaksi gagal. Safari memakai ilustrasi satwa khusus. npm ci lulus.
 
-Sedang dikerjakan — verifikasi build terbaru, dua skenario penyimpanan tambahan pada tiap perangkat dan panduan penggunaan.
+9. Selesai — verifikasi akhir dari instalasi bersih di checkpoint kode `d385aad`. Tugas lanjutan memeriksa ulang cabang dan hasil uji, meninjau tampilan Safari terbaru dan menyelesaikan dokumentasi.
+
+## Hasil akhir
+
+**Alpha v0.1 selesai dan siap ditinjau di cabang `codex/alpha-v0.1`.** Repositori semula kosong. Commit awal `4f149b9` diperlukan sebagai dasar perbandingan untuk pull request dan hanya berisi dokumentasi di `main`. Tidak ada merge atau deployment.
+
+| Pemeriksaan | Hasil |
+| --- | --- |
+| npm ci | Lulus pada Node 24.22.3 dan npm 11.19.1. Ada peringatan dependensi transitif glob dari Workbox dan skrip instalasi esbuild |
+| TypeScript strict dan ESLint | Lulus |
+| Vitest | 20/20 lulus, termasuk migrasi, penolakan data rusak, penulisan bersamaan, reward, bank soal dan dek |
+| Vite dan PWA | Build lulus. Service worker menyiapkan 65 entri dengan ukuran total sekitar 2,64 MiB |
+| Playwright Chromium 156 | 21/21 lulus. Tujuh skenario pada 1440×900, 768×1024 dan 375×812 |
+| Pemeriksaan visual | Pembuka, profil, peta dan apel pada enam ukuran termasuk 320×568 dan 740×360. Empat permainan lain dan ruang orang tua juga diperiksa pada 360×740 |
+
+Skenario browser mencakup pembuatan dan perubahan profil, avatar, lima permainan, bantuan, bintang, pengaturan, jeda manual dan otomatis, backup, pembatalan pemulihan, impor berkas salah dan migrasi cadangan lama. Pengujian offline memutus jaringan setelah service worker aktif, memuat ulang halaman, membuka permainan, menyimpan hasil dan memutar ulang audio Inggris. Ketika IndexedDB diblokir, permainan dan ekspor masih berfungsi dalam sesi tersebut.
+
+**Sedang dikerjakan** — tidak ada implementasi Alpha v0.1 yang tertunda.
+
+**Belum diuji** — perangkat fisik, browser Safari dan Firefox, pemasangan PWA di layar utama dan penilaian materi bersama anak serta pendamping. Jeda bersifat pengingat. Data tidak disinkronkan antarperangkat. Cloudflare hanya memiliki konfigurasi aset statis dan belum diuji lewat deployment.
+
+**Berikutnya** — setelah review, ikuti [roadmap](ROADMAP.md) jika pengembangan tahap selanjutnya diminta. Hindari mengulangi implementasi Alpha v0.1.
