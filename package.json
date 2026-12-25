@@ -1,6 +1,6 @@
 {
   "name": "petualangan-cilik",
-  "version": "0.1.0-alpha.1",
+  "version": "0.3.0-alpha.1",
   "private": true,
   "type": "module",
   "scripts": {
@@ -36,5 +36,10 @@
     "vite": "^7.3.8",
     "vite-plugin-pwa": "^2.0.0",
     "vitest": "^4.1.12"
+  },
+  "overrides": {
+    "workbox-build": {
+      "glob": "14.0.9"
+    }
   }
 }

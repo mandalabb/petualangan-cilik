@@ -2,8 +2,11 @@ import { useRef, useState } from 'react'
 import { effect } from './audio'
 
 export type GameProps = {
-  level: number; sound: boolean; paused: boolean; finish: () => void
-  attempt?: (correct:boolean, first:boolean, hint?:boolean) => void
+  level: number
+  sound: boolean
+  paused: boolean
+  finish: () => void
+  attempt?: (correct: boolean, first: boolean, hint?: boolean) => void
 }
 export function shuffle<T>(input: readonly T[]) {
   const result = [...input]

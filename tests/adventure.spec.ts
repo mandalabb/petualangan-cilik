@@ -22,6 +22,7 @@ async function start(p: Page, world: string, level?: string) {
   if (level) await click(p, level)
   await click(p, 'Mulai')
   await expect(button(p, 'Jeda')).toBeVisible()
+  await expect(p.locator('main section h3').first()).toBeVisible()
 }
 async function result(p: Page, n: number) {
   await click(p, 'Selesai')
@@ -243,13 +244,11 @@ test('memulihkan cadangan lama saat belum ada profil', async ({ page: p }) => {
     profile: { name: 'Bima', avatar: '🐵' },
     completions: { planet: 4, apple: 2 },
   }
-  await p
-    .locator('input[type=file]')
-    .setInputFiles({
-      name: 'lama.json',
-      mimeType: 'application/json',
-      buffer: Buffer.from(JSON.stringify(old)),
-    })
+  await p.locator('input[type=file]').setInputFiles({
+    name: 'lama.json',
+    mimeType: 'application/json',
+    buffer: Buffer.from(JSON.stringify(old)),
+  })
   await click(p, 'Ya, pulihkan')
   await expect(p.getByLabel('Total bintang')).toHaveText('6')
   await p.reload()

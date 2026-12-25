@@ -209,3 +209,6 @@
 .space img {
   flex-shrink: 0;
 }
+.choices {
+  flex-wrap: wrap;
+}

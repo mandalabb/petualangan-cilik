@@ -12,9 +12,10 @@ it('preserves independent results without mutating input', () => {
   expect(migrate(JSON.parse(JSON.stringify(result)))).toEqual(result)
 })
 it('upgrades version 1', () => {
-  expect(migrate({ version: 1, profile, completions: { planet: 1 } })).toEqual(
-    {...initial, games:{planet:{completed:1,stars:1}}},
-  )
+  expect(migrate({ version: 1, profile, completions: { planet: 1 } })).toEqual({
+    ...initial,
+    games: { planet: { completed: 1, stars: 1 } },
+  })
 })
 it.each([
   null,

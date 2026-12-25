@@ -1,10 +1,79 @@
-.base {width:min(930px,100%);display:grid;gap:16px;text-align:center}
-.tree,.card,.tiles li {background:#fff8e1;border:2px solid #e8c886;border-radius:24px;padding:16px;color:#5c350f}
-.tree {display:grid;justify-items:center;gap:10px;background:linear-gradient(#fff8e1ee,#fff8e1df),url('/art/hutan.webp') center/cover}
-.decorations,.actions {display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
-.decorations,.icon {font-size:2.4rem}
-.tiles {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(155px,100%),1fr));gap:10px;padding:0;width:100%}
-.tiles li,.card {display:grid;align-content:start;justify-items:center;gap:8px}
-.tiles li {list-style:none}
-.tiles progress {width:100%;accent-color:#278448}
-.card input {max-width:100%;padding:9px;border:1px solid #d2a66a;border-radius:8px;font:inherit;background:white}
+.base {
+  width: min(930px, 100%);
+  display: grid;
+  gap: 16px;
+  text-align: center;
+}
+.tree,
+.card,
+.tiles li {
+  background: #fff8e1;
+  border: 2px solid #e8c886;
+  border-radius: 24px;
+  padding: 16px;
+  color: #5c350f;
+}
+.tree {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  background:
+    linear-gradient(#fff8e1ee, #fff8e1df),
+    url('/art/hutan.webp') right 24% / cover;
+}
+.decorations,
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+.decorations,
+.icon {
+  font-size: 2.4rem;
+}
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(155px, 100%), 1fr));
+  gap: 10px;
+  padding: 0;
+  width: 100%;
+}
+.tiles li,
+.card {
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  gap: 8px;
+}
+.tiles li {
+  list-style: none;
+}
+.tiles progress {
+  width: 100%;
+  accent-color: #278448;
+}
+.card input {
+  max-width: 100%;
+  padding: 9px;
+  border: 1px solid #d2a66a;
+  border-radius: 8px;
+  font: inherit;
+  background: white;
+}
+.petArt {
+  display: inline-block;
+  vertical-align: middle;
+  width: 112px;
+  aspect-ratio: 1;
+  background: url('/art/pets.webp') left center/300% 100% no-repeat;
+}
+button .petArt {
+  width: 40px;
+}
+.petArt[data-pet='tiger'] {
+  background-position: center;
+}
+.petArt[data-pet='rabbit'] {
+  background-position: right;
+}

@@ -53,3 +53,6 @@ Konfigurasi hanya berlaku jika Cloudflare mengambil cabang dan direktori yang me
 4. Markas dengan album, toko, inventaris, dekorasi, aksesori, ensiklopedia dan tiga jenis peliharaan. Verifikasi integrasi dilanjutkan setelah navigasi dan registry baru.
 5. Registry lazy dan pemilih wilayah untuk 15 permainan. Mekanisme baru mencakup urutan, pembayaran koin, labirin, pola, ejaan dengan tap atau seret, warna dengan audio, simulasi dan pemasangan kategori. Typecheck dan lint lulus setelah integrasi.
 6. Sesi mencatat jawaban pertama, percobaan, bantuan, durasi dan tingkat secara terpisah tiap permainan. Daftar rekomendasi mengikuti sesi terbaru dan dapat diganti sebelum mulai bermain.
+7. Dashboard dengan statistik, riwayat, batas harian, kategori, dan PIN lokal opsional. Sesi yang ditinggalkan lewat peta tetap mencatat waktu tanpa memberi hadiah.
+8. PWA menampilkan status siap offline dan pilihan untuk memuat versi baru. Lazy loading menggunakan berkas yang dipra-cache saat pemasangan.
+9. Uji unit progres, XP, klaim, inventaris, rekomendasi dan pembentukan soal ditambahkan. Audit bersih dengan override `glob@14.0.9` terbatas pada Workbox. Firefox dan WebKit tidak terpasang karena CDN merespons HTTP 403. Suite Chromium lengkap sedang diverifikasi.

@@ -1,10 +1,16 @@
 import { soundscapes, type Scene } from './soundscape'
 
 export type Mix = { sound: boolean; master: number; music: number; effects: number; voice: number }
-export const defaultMix: Mix = { sound: true, master: .8, music: .35, effects: .7, voice: .9 }
+export const defaultMix: Mix = { sound: true, master: 0.8, music: 0.35, effects: 0.7, voice: 0.9 }
 const tones = {
-  tap: [440, 520], navigation: [400, 680], card: [550, 390], correct: [460, 860],
-  retry: [310, 260], reward: [520, 1040], mission: [390, 1170], unlock: [660, 990],
+  tap: [440, 520],
+  navigation: [400, 680],
+  card: [550, 390],
+  correct: [460, 860],
+  retry: [310, 260],
+  reward: [520, 1040],
+  mission: [390, 1170],
+  unlock: [660, 990],
   level: [300, 1200],
 }
 let context: AudioContext | undefined
@@ -22,7 +28,7 @@ function sync() {
     window.speechSynthesis?.cancel()
     narration = undefined
   }
-  const ducking = spoken && !spoken.paused || narration ? .22 : 1
+  const ducking = (spoken && !spoken.paused) || narration ? 0.22 : 1
   if (spoken) spoken.volume = mix.master * mix.voice
   for (const kind of ['music', 'ambience'] as const) {
     const url = soundscapes[scene][kind]
@@ -41,7 +47,7 @@ function sync() {
       player.loop = true
       loops.set(kind, player)
     }
-    player.volume = mix.master * mix.music * ducking * (kind === 'ambience' ? .5 : 1)
+    player.volume = mix.master * mix.music * ducking * (kind === 'ambience' ? 0.5 : 1)
     if (player.paused) void player.play().catch(() => {})
   }
 }
@@ -50,6 +56,11 @@ export function configureAudio(next: Mix) {
   sync()
 }
 export function audioScene(next: Scene) {
+  if (scene !== next) {
+    spoken?.pause()
+    window.speechSynthesis?.cancel()
+    narration = undefined
+  }
   scene = next
   sync()
 }
@@ -58,13 +69,8 @@ export function activateAudio() {
   sync()
 }
 export function syncAudioVisibility() {
-  resyncVoice()
   sync()
 }
-function resyncVoice() {
-  if (document.hidden) spoken?.pause()
-}
-
 export function effect(kind: keyof typeof tones) {
   if (!unlocked || !mix.sound || !mix.effects || !mix.master || document.hidden) return
   try {
@@ -75,17 +81,19 @@ export function effect(kind: keyof typeof tones) {
     const t = context.currentTime
     const [low, high] = tones[kind]
     oscillator.frequency.setValueAtTime(low, t)
-    oscillator.frequency.exponentialRampToValueAtTime(high, t + .10)
-    gain.gain.setValueAtTime(.07 * mix.master * mix.effects, t)
-    gain.gain.exponentialRampToValueAtTime(.0001, t + .18)
+    oscillator.frequency.exponentialRampToValueAtTime(high, t + 0.1)
+    gain.gain.setValueAtTime(0.07 * mix.master * mix.effects, t)
+    gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.18)
     oscillator.connect(gain).connect(context.destination)
     oscillator.start(t)
-    oscillator.stop(t + .20)
+    oscillator.stop(t + 0.2)
   } catch {
     // Audio is optional.
   }
 }
-export function pop() { effect('correct') }
+export function pop() {
+  effect('correct')
+}
 
 export function playWord(audio: HTMLAudioElement) {
   if (!unlocked || !mix.sound || !mix.voice || !mix.master || document.hidden) return
@@ -100,14 +108,16 @@ export function playWord(audio: HTMLAudioElement) {
 }
 export function narrate(message: string) {
   if (!unlocked || !mix.sound || !mix.voice || !mix.master || document.hidden) return false
-  const voice = window.speechSynthesis?.getVoices().find(v => v.localService && /^id(?:-|$)/i.test(v.lang))
+  const voice = window.speechSynthesis
+    ?.getVoices()
+    .find((v) => v.localService && /^id(?:-|$)/i.test(v.lang))
   if (!voice) return false
   spoken?.pause()
   window.speechSynthesis.cancel()
   const utterance = new SpeechSynthesisUtterance(message)
   utterance.voice = voice
   utterance.lang = voice.lang
-  utterance.rate = .85
+  utterance.rate = 0.85
   utterance.volume = mix.master * mix.voice
   utterance.onend = utterance.onerror = () => {
     if (narration === utterance) narration = undefined

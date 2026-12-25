@@ -254,3 +254,5 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 English word audio synthesized offline with CMU Flite 2.2, voice slt (CMU ARCTIC).
+
+Original illustrated pets generated for Petualangan Cilik. Original background music and ambience generated with Sound. Local English color clips use CMU Flite (slt).

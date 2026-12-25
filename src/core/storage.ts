@@ -1,3 +1,4 @@
+import { regions, type Region } from './worlds'
 import { defaultMix, type Mix } from './audio'
 import { migrate, type Progress } from './progress'
 
@@ -49,15 +50,38 @@ export function progressStore(change?: (current?: Progress) => Progress) {
 }
 
 export const limits = [0, 5, 10, 15, 20, 30]
-export type Preferences = Mix & { reduced: boolean; minutes: number }
+export type Preferences = Mix & {
+  reduced: boolean
+  minutes: number
+  daily: number
+  disabled: Region[]
+  pin: string
+}
 export function preferences(): Preferences {
-  const defaults = { ...defaultMix, reduced: false, minutes: 15 }
+  const defaults: Preferences = {
+    ...defaultMix,
+    reduced: false,
+    minutes: 15,
+    daily: 0,
+    disabled: [],
+    pin: '',
+  }
   try {
     const value = JSON.parse(localStorage.getItem('pc-settings') ?? '{}')
     const volume = (key: 'master' | 'music' | 'effects' | 'voice') =>
-      typeof value[key] === 'number' && value[key] >= 0 && value[key] <= 1 ? value[key] : defaults[key]
+      typeof value[key] === 'number' && value[key] >= 0 && value[key] <= 1
+        ? value[key]
+        : defaults[key]
     return {
-      master: volume('master'), music: volume('music'), effects: volume('effects'), voice: volume('voice'),
+      master: volume('master'),
+      music: volume('music'),
+      effects: volume('effects'),
+      voice: volume('voice'),
+      daily: [0, 15, 30, 45, 60].includes(value.daily) ? value.daily : 0,
+      disabled: Array.isArray(value.disabled)
+        ? regions.filter((id) => value.disabled.includes(id))
+        : [],
+      pin: typeof value.pin === 'string' && /^\d{4}$/.test(value.pin) ? value.pin : '',
       sound: value.sound !== false,
       reduced: value.reduced === true,
       minutes: limits.includes(value.minutes) ? value.minutes : defaults.minutes,
