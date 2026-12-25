@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react'
+import { Suspense, useCallback, useEffect, useRef, useState } from 'react'
 import {
   House,
   UsersRound,
@@ -18,17 +18,22 @@ import { games } from './games/registry'
 import { activateAudio, audioScene, configureAudio, effect, pop, syncAudioVisibility } from './core/audio'
 import { createProgress, reward, totalStars, type Progress } from './core/progress'
 import { progressStore, preferences, savePreferences, type Preferences } from './core/storage'
-import { worlds, type GameId } from './core/worlds'
+import { catalog, gameIds, worlds, type GameId, type Region } from './core/worlds'
+import { Missions, Treehouse } from './ui/Treehouse'
+import { recommendation, rank, type Session } from './core/adventure'
 import { useBreak } from './core/useBreak'
 import s from './App.module.css'
 
-type Screen = 'home' | 'map' | 'play' | 'reward'
-type Panel = 'profile' | 'parent' | 'settings' | 'start' | 'pause' | 'break'
+type Screen = 'home' | 'map' | 'play' | 'reward' | 'base'
+type Panel = 'profile' | 'parent' | 'settings' | 'start' | 'pause' | 'break' | 'mission'
 
 export function App() {
   const [screen, setScreen] = useState<Screen>('home')
   const [panel, setPanel] = useState<Panel>()
   const [id, setId] = useState<GameId>('apple')
+  const [region, setRegion] = useState<Region>('apple')
+  const session = useRef<{id:string; stats:Session; start:number} | undefined>(undefined)
+  const saving = useRef(false)
   const [level, setLevel] = useState(0)
   const [data, setData] = useState<Progress>()
   const [prefs, setPrefs] = useState(preferences)
@@ -37,6 +42,18 @@ export function App() {
   const [volatile, setVolatile] = useState(false)
   const [message, setMessage] = useState('')
   const pause = useCallback((due: boolean) => setPanel(due ? 'break' : 'pause'), [])
+  useEffect(()=>{
+    if(screen!=='play'||panel||!session.current)return
+    const current=session.current
+    const start=performance.now()
+    current.start=start
+    return ()=>{
+      if(current.start===start){
+        current.stats.seconds+=(performance.now()-start)/1000
+        current.start=0
+      }
+    }
+  },[screen,panel])
   const resetTime = useBreak(screen === 'play' && !panel, prefs.minutes, pause)
 
   useEffect(() => {
@@ -64,7 +81,7 @@ export function App() {
     window.scrollTo(0, 0)
   }, [screen, panel])
   useEffect(() => configureAudio(prefs), [prefs])
-  useEffect(() => audioScene(screen === 'play' ? id : 'home'), [screen, id])
+  useEffect(() => audioScene(screen === 'play' ? catalog[id].region : screen==='base'?'base':'home'), [screen, id])
   useEffect(() => {
     document.addEventListener('visibilitychange', syncAudioVisibility)
     return () => document.removeEventListener('visibilitychange', syncAudioVisibility)
@@ -80,8 +97,28 @@ export function App() {
     effect('navigation')
     setScreen(next)
   }
-  async function save(update: (current?: Progress) => Progress, next: Screen) {
-    if (busy) return
+  function begin(n:number) {
+    session.current={id:crypto.randomUUID(),start:0,stats:{game:id,date:new Date().toISOString(),seconds:0,level:n,first:0,correct:0,attempts:0,hints:0}}
+    setLevel(n)
+    go('play')
+  }
+  function attempt(correct:boolean, first:boolean, hint?:boolean){
+    const stats=session.current?.stats
+    if(!stats)return
+    stats.attempts++
+    if(correct)stats.correct++
+    if(correct&&first)stats.first++
+    if(hint)stats.hints++
+  }
+  function finish(){
+    if(!session.current || !data) return
+    const {id:sessionId,stats,start}=session.current
+    const entry={id:sessionId,session:{...stats,date:new Date().toISOString(),seconds:Math.round(stats.seconds+(start?(performance.now()-start)/1000:0))}}
+    void save(current=>reward(current??data,id,entry),'reward','reward')
+  }
+  async function save(update: (current?: Progress) => Progress, next?: Screen, cue?: 'reward'|'mission'|'unlock') {
+    if (busy || saving.current) return
+    saving.current=true
     setBusy(true)
     try {
       const result = volatile ? update(data) : await progressStore(update)
@@ -90,11 +127,13 @@ export function App() {
         setMessage(
           volatile ? 'Cadangan dipulihkan untuk sesi ini saja.' : 'Cadangan berhasil dipulihkan.',
         )
-      if (prefs.sound) pop()
-      go(next)
+      if (cue) effect(cue)
+      if (result && data && rank(result.xp).level > rank(data.xp).level) effect('level')
+      if(next)go(next)
     } catch {
       setError('Belum bisa menyimpan. Periksa ruang penyimpanan dan coba lagi.')
     } finally {
+      saving.current=false
       setBusy(false)
     }
   }
@@ -171,36 +210,43 @@ export function App() {
         />
       )}
       {screen === 'map' && (
+        <>
         <WorldMap
           stars={(key) => data?.games[key]?.stars ?? 0}
           open={(key) => {
+            setRegion(key)
             setId(key)
             setPanel('start')
           }}
         />
+        <div className={s.mapExtras}><button onClick={()=>go('base')}>🌳 Markas Petualang</button><button onClick={()=>setPanel('mission')}>📜 Misi</button></div>
+        </>
       )}
+      {screen==='base'&&data&&<Treehouse data={data} busy={busy} profile={()=>setPanel('profile')} missions={()=>setPanel('mission')} update={(action,cue)=>save(p=>action(p??data),undefined,cue)}/>}
       {playing && (
         <section className={s.game}>
-          <h2>{worlds[id].game}</h2>
+          <h2>{catalog[id].game}</h2>
+          <Suspense fallback={<p role="status">Memuat permainan…</p>}>
           <Game
             level={level}
             paused={!!panel}
             sound={prefs.sound}
-            finish={() => save((current) => reward(current ?? data!, id), 'reward')}
+            finish={finish} attempt={attempt}
           />
+          </Suspense>
         </section>
       )}
       {screen === 'reward' && data && (
         <section className={s.game}>
           <Pic icon="🌟" size="110px" />
           <h2>Hebat, {data.profile.name}!</h2>
-          <p>{worlds[id].game} selesai.</p>
-          <h3>+1 bintang</h3>
+          <p>{catalog[id].game} selesai.</p>
+          <h3>+1 bintang</h3><p>🪙 +3 koin · +10 XP</p><small>Level {rank(data.xp).level} · {rank(data.xp).title}</small>
           <button className="primary" onClick={() => go('map')}>
             <Map />
             Kembali ke peta
           </button>
-          <button onClick={() => go('play')}>
+          <button onClick={() => begin(level)}>
             <RotateCcw />
             Main lagi
           </button>
@@ -209,7 +255,7 @@ export function App() {
       {panel && (
         <Modal
           key={panel}
-          label={panel === 'start' ? worlds[id].name : 'Petualangan Cilik'}
+          label={panel === 'start' ? worlds[region].name : 'Petualangan Cilik'}
           close={panel === 'break' || busy ? undefined : back}
         >
           {panel === 'profile' && (
@@ -220,18 +266,18 @@ export function App() {
               }
             />
           )}
+          {panel==='mission'&&data&&<Missions data={data} busy={busy} update={(action,cue)=>save(p=>action(p??data),undefined,cue)}/>}
           {panel === 'settings' && <Settings {...settings} />}
           {panel === 'parent' && (
             <Parent {...settings} data={data} restore={(value) => save(() => value, 'map')} />
           )}
           {panel === 'start' && (
-            <Briefing
-              id={id}
-              start={(n) => {
-                setLevel(n)
-                go('play')
-              }}
-            />
+            <>
+              <div className={s.regionGames} aria-label="Permainan wilayah">
+                {gameIds.filter(key=>catalog[key].region===region).map(key=><button key={key} aria-pressed={key===id} onClick={()=>setId(key)}>{catalog[key].game}</button>)}
+              </div>
+              <Briefing key={id} id={id} suggested={recommendation(Object.values(data?.sessions??{}),id)} start={begin}/>
+            </>
           )}
           {(panel === 'pause' || panel === 'break') && (
             <>

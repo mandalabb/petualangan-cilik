@@ -193,3 +193,8 @@
 }
 
 .app[data-screen="base"] { min-height:100svh; padding:110px 12px 30px; }
+.mapExtras {position:absolute;bottom:max(10px,env(safe-area-inset-bottom));left:50%;translate:-50% 0;display:flex;gap:6px;width:max-content;max-width:100%;z-index:1}
+.mapExtras button {padding:5px 10px;min-height:42px;font-size:clamp(.75rem,2.7vw,1rem)}
+.regionGames {display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.regionGames button[aria-pressed='true'] {background:#def7b2;border-color:#5f9242}
+@media(max-height:460px){.mapExtras{bottom:5px}.mapExtras button{min-height:34px}}

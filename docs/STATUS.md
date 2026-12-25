@@ -51,3 +51,5 @@ Konfigurasi hanya berlaku jika Cloudflare mengambil cabang dan direktori yang me
 2. Mixer, efek, audio berdasarkan layar, narasi lokal jika tersedia, dan transisi dengan reduced motion. Musik pembuka orisinal terkompresi. Musik lain mengikuti ketersediaan manifest.
 3. Skema v3 dan modul XP, koin, misi dan transaksi hadiah mulai terhubung. Misi harian, wilayah, permainan, kemampuan, dan dunia nyata berbasis catatan sesi atau pencatatan anak.
 4. Markas dengan album, toko, inventaris, dekorasi, aksesori, ensiklopedia dan tiga jenis peliharaan. Verifikasi integrasi dilanjutkan setelah navigasi dan registry baru.
+5. Registry lazy dan pemilih wilayah untuk 15 permainan. Mekanisme baru mencakup urutan, pembayaran koin, labirin, pola, ejaan dengan tap atau seret, warna dengan audio, simulasi dan pemasangan kategori. Typecheck dan lint lulus setelah integrasi.
+6. Sesi mencatat jawaban pertama, percobaan, bantuan, durasi dan tingkat secara terpisah tiap permainan. Daftar rekomendasi mengikuti sesi terbaru dan dapat diganti sebelum mulai bermain.

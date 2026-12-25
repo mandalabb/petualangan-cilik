@@ -1,7 +1,7 @@
 import { narrate } from '../core/audio'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Download, Upload, Star, Play, X, Volume2, Wind, Timer } from 'lucide-react'
-import { gameIds, worlds, type GameId } from '../core/worlds'
+import { catalog, difficulties, gameIds, type GameId } from '../core/worlds'
 import { migrate, totalStars, type Progress } from '../core/progress'
 import { downloadBackup, limits, type Preferences } from '../core/storage'
 import { Pic } from './Pic'
@@ -98,7 +98,7 @@ export function Settings({ prefs, change }: SettingsProps) {
       ))}
       <Limit prefs={prefs} change={change} />
       <small>Waktu dihitung saat bermain. Setelah jeda, kamu bisa melanjutkan permainan.</small>
-      <small>Petualangan Cilik · Alpha v0.1</small>
+      <small>Petualangan Cilik · Alpha v0.3</small>
     </>
   )
 }
@@ -115,7 +115,7 @@ export function Parent({
     setPending(undefined)
     setError(false)
     try {
-      if (file.size > 100000) throw Error()
+      if (file.size > 20000000) throw Error()
       setPending(migrate(JSON.parse(await file.text())))
     } catch {
       setError(true)
@@ -142,7 +142,7 @@ export function Parent({
             <tbody>
               {gameIds.map((id) => (
                 <tr key={id}>
-                  <td>{worlds[id].game}</td>
+                  <td>{catalog[id].game}</td>
                   <td>{data.games[id]?.completed ?? 0}</td>
                   <td>{data.games[id]?.stars ?? 0}</td>
                 </tr>
@@ -199,9 +199,9 @@ export function Parent({
     </>
   )
 }
-export function Briefing({ id, start }: { id: GameId; start: (n: number) => void }) {
-  const world = worlds[id]
-  const [level, setLevel] = useState(0)
+export function Briefing({ id, suggested, start }: { id: GameId; suggested: number; start: (n: number) => void }) {
+  const world = catalog[id]
+  const [level, setLevel] = useState(suggested)
   const [voiceMissing, setVoiceMissing] = useState(false)
   return (
     <>
@@ -210,15 +210,16 @@ export function Briefing({ id, start }: { id: GameId; start: (n: number) => void
       <p>{world.intro}</p>
       <button onClick={() => setVoiceMissing(!narrate(world.intro))}><Volume2 /> Dengarkan petunjuk</button>
       {voiceMissing && <small role="status">Suara Indonesia lokal belum tersedia. Petunjuk bisa dibaca di atas.</small>}
-      {'levels' in world && (
+      {(
         <div className={s.actions}>
-          {world.levels.map((name, i) => (
+          {('levels' in world ? world.levels : difficulties).map((name, i) => (
             <button key={name} aria-pressed={level === i} onClick={() => setLevel(i)}>
               {name}
             </button>
           ))}
         </div>
       )}
+      <small>Saran latihan · {difficulties[suggested]}</small>
       <button className="primary" onClick={() => start(level)}>
         <Play fill="currentColor" />
         Mulai

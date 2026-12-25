@@ -13,13 +13,13 @@ it('preserves independent results without mutating input', () => {
 })
 it('upgrades version 1', () => {
   expect(migrate({ version: 1, profile, completions: { planet: 1 } })).toEqual(
-    reward(initial, 'planet'),
+    {...initial, games:{planet:{completed:1,stars:1}}},
   )
 })
 it.each([
   null,
   {},
-  { ...initial, version: 3 },
+  { ...initial, version: 4 },
   { ...initial, profile: { ...profile, name: ' ' } },
   { ...initial, profile: { ...profile, avatar: 'constructor' } },
   { ...initial, games: { other: 1 } },
