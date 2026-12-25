@@ -10,4 +10,6 @@
 
 5. Selesai — lima modul permainan, registry, bank materi dan contoh visual. Typecheck, lint dan 20 uji Vitest lulus termasuk dek dan bank soal acak.
 
-Sedang dikerjakan — integrasi layar, orang tua, jeda dan backup. Belum diuji di browser.
+6. Selesai — seluruh layar terhubung. npm run check lulus dengan 20 uji dan build PWA (52 berkas precache).
+
+Sedang dikerjakan — Playwright, pemeriksaan visual, pemulihan JSON dan offline.

@@ -1,0 +1,106 @@
+.modal {
+  border: 5px solid #fff8dc;
+  border-radius: 34px;
+  box-shadow:
+    0 6px #b56d2d,
+    0 12px 40px #09271c45,
+    inset 0 0 0 3px #efcd87;
+  background: #fff9e5;
+  color: #5e3419;
+  width: min(92vw, 520px);
+  max-width: none;
+  padding: 45px clamp(16px, 4vw, 32px) 30px;
+  max-height: 90dvh;
+  overscroll-behavior: contain;
+  text-align: center;
+}
+.modal::backdrop {
+  background: #062d2b80;
+  backdrop-filter: blur(5px);
+}
+.close {
+  position: absolute;
+  right: 9px;
+  top: 7px;
+  padding: 0;
+  border: none;
+  box-shadow: none;
+  background: none;
+  width: 44px;
+  min-height: 44px;
+}
+.content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 18px;
+  overflow-wrap: anywhere;
+}
+.content form {
+  width: 100%;
+}
+.setting {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  gap: 8px;
+  text-align: left;
+  line-height: 1.15;
+}
+.setting svg {
+  flex: none;
+  color: #167251;
+}
+.setting button,
+.setting select {
+  margin-left: auto;
+  white-space: nowrap;
+  padding-inline: 12px;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+}
+.actions [aria-pressed='true'],
+.setting [aria-checked='true'] {
+  background: #11754c;
+  color: white;
+  box-shadow: 0 4px #074c3b;
+}
+.progress {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 16px;
+}
+.progress td,
+.progress th {
+  border-bottom: 1px solid #dfcfab;
+  padding: 5px 3px;
+}
+.progress :is(td, th):first-child {
+  text-align: left;
+}
+.content small {
+  font-size: 15px;
+  line-height: 1.4;
+}
+@media (max-width: 440px) {
+  .setting,
+  .setting select,
+  .setting button,
+  .actions button {
+    font-size: 16px;
+  }
+  .setting {
+    gap: 5px;
+  }
+  .actions button {
+    padding: 9px 11px;
+  }
+  .progress {
+    font-size: 14px;
+  }
+}
