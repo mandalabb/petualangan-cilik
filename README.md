@@ -41,3 +41,18 @@ npm run preview
 ## Aset
 
 Ilustrasi hutan, logo, peta dan satwa Safari dibuat khusus untuk aplikasi dengan generator gambar. Gambar kecil memakai [Twemoji](https://github.com/jdecked/twemoji) berlisensi [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Nunito dan Lilita One disajikan lokal melalui Fontsource, ikon antarmuka memakai Lucide. Lihat [kredit dan lisensi](public/credits.txt). Audio kata dibuat dengan CMU Flite dan FFmpeg.
+
+## Cloudflare Workers Static Assets
+
+Gunakan akar repositori yang memuat `package.json`, `package-lock.json` dan `wrangler.jsonc` dari commit yang sama. Sebelum perubahan Alpha digabungkan, cabang `main` hanya berisi dokumentasi. Periksa nama cabang dan SHA di log build jika Cloudflare tidak mendeteksi dependensi.
+
+Aktifkan instalasi dependensi termasuk devDependencies dan gunakan Node.js 24. Kolom **Build command** dapat dikosongkan karena `build.command` di `wrangler.jsonc` sudah menjalankan `npm run build` sebelum Wrangler membaca `./dist`. Menambahkan perintah build yang sama di dasbor membuat Vite bekerja dua kali. Folder `dist` tidak perlu dikomit.
+
+Untuk memeriksa konfigurasi dari checkout baru tanpa mengunggah aset, jalankan kedua perintah berikut.
+
+```sh
+npm ci
+npx wrangler@4.177.0 deploy --dry-run
+```
+
+Pastikan log memuat `[custom build] Running: npm run build` dan jumlah berkas yang terbaca dari `dist`. Perintah produksi `npx wrangler deploy` hanya boleh dijalankan setelah persetujuan.

@@ -38,3 +38,9 @@ Skenario browser mencakup pembuatan dan perubahan profil, avatar, lima permainan
 **Belum diuji** — perangkat fisik, browser Safari dan Firefox, pemasangan PWA di layar utama dan penilaian materi bersama anak serta pendamping. Jeda bersifat pengingat. Data tidak disinkronkan antarperangkat. Cloudflare hanya memiliki konfigurasi aset statis dan belum diuji lewat deployment.
 
 **Berikutnya** — setelah review, ikuti [roadmap](ROADMAP.md) jika pengembangan tahap selanjutnya diminta. Hindari mengulangi implementasi Alpha v0.1.
+
+## Perbaikan build Cloudflare Workers
+
+Wrangler kini memanggil `npm run build` sebelum membaca aset. Verifikasi pada salinan Git bersih tanpa `dist` menggunakan `npm ci --offline` dari cache dan Wrangler 4.177.0 dengan `deploy --dry-run` berhasil membuat `dist/index.html` dan membaca 69 berkas. Pemeriksaan tipe, lint, build, 20/20 uji unit dan 21/21 uji Playwright lulus kembali.
+
+Konfigurasi hanya berlaku jika Cloudflare mengambil cabang dan direktori yang memuat aplikasi. Cabang `main` saat verifikasi masih berisi dokumentasi. Belum ada perubahan pengaturan Cloudflare, penggabungan ke main atau deployment produksi.
