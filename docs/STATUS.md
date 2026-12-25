@@ -4,4 +4,6 @@
 
 2. Selesai — instalasi, konfigurasi Vite, React, TypeScript strict, Vitest, Playwright, PWA, Workers Static Assets. Typecheck dan lint konfigurasi lulus. Build dan pengujian aplikasi menunggu integrasi.
 
-Sedang dikerjakan — antarmuka dan navigasi. Selanjutnya progres, permainan dan pengujian.
+3. Selesai — komponen pembuka, profil, avatar, peta dua orientasi, lima wilayah, ikon PWA 192 dan 512 px. Typecheck dan lint lulus. Belum ada uji interaksi.
+
+Sedang dikerjakan — mesin sesi, reward dan penyimpanan.

@@ -1,16 +1,23 @@
 import { defineConfig } from '@playwright/test'
 const baseURL = 'http://127.0.0.1:4173'
 export default defineConfig({
-  testDir:'tests',
+  testDir: 'tests',
   workers: 2,
   use: {
-    baseURL, trace:'retain-on-failure',
-    launchOptions:{executablePath:process.env.CHROMIUM_PATH || undefined}
+    baseURL,
+    trace: 'retain-on-failure',
+    launchOptions: { executablePath: process.env.CHROMIUM_PATH || undefined },
   },
-  projects:[
-    {name:'desktop', use:{viewport:{width:1440,height:900}}},
-    {name:'tablet', use:{viewport:{width:768,height:1024},hasTouch:true}},
-    {name:'mobile', use:{viewport:{width:375,height:812},isMobile:true,hasTouch:true}}
+  projects: [
+    { name: 'desktop', use: { viewport: { width: 1440, height: 900 } } },
+    { name: 'tablet', use: { viewport: { width: 768, height: 1024 }, hasTouch: true } },
+    {
+      name: 'mobile',
+      use: { viewport: { width: 375, height: 812 }, isMobile: true, hasTouch: true },
+    },
   ],
-  webServer:{command:'npm run preview -- --host 127.0.0.1 --port 4173 --strictPort',url:baseURL}
+  webServer: {
+    command: 'npm run preview -- --host 127.0.0.1 --port 4173 --strictPort',
+    url: baseURL,
+  },
 })

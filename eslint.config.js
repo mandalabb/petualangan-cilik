@@ -8,7 +8,7 @@ export default typescript.config(
   ...typescript.configs.recommended,
   {
     files: ['src/**/*.{ts,tsx}'],
-    plugins: {'react-hooks': hooks},
-    rules: {'react-hooks/rules-of-hooks': 'error', 'react-hooks/exhaustive-deps': 'error'},
+    plugins: { 'react-hooks': hooks },
+    rules: { 'react-hooks/rules-of-hooks': 'error', 'react-hooks/exhaustive-deps': 'error' },
   },
 )
