@@ -6,10 +6,11 @@ import { effect } from '../core/audio'
 import type { GameProps } from '../core/engine'
 import s from './Games.module.css'
 
-export function Memory({ level, sound, finish, paused }: GameProps) {
+export function Memory({ level, sound, finish, paused, attempt }: GameProps) {
   const [deck] = useState(() => makeDeck(level))
   const [open, setOpen] = useState<number[]>([])
   const [matched, setMatched] = useState<number[]>([])
+  const [missed, setMissed] = useState<string[]>([])
   const done = matched.length === deck.length
   useEffect(() => {
     if (paused || open.length !== 2) return
@@ -20,11 +21,16 @@ export function Memory({ level, sound, finish, paused }: GameProps) {
     if (open.length === 2 || matched.includes(index) || open.includes(index)) return
     if (sound) effect('card')
     if (open.length === 1 && deck[open[0]] === deck[index]) {
+      attempt?.(true, !missed.includes(deck[index]))
       setMatched([...matched, ...open, index])
       if (sound) effect('correct')
       setOpen([])
     } else {
-      if (sound && open.length) effect('retry')
+      if (open.length) {
+        attempt?.(false, false)
+        setMissed([...missed, deck[open[0]], deck[index]])
+        if (sound) effect('retry')
+      }
       setOpen([...open, index])
     }
   }

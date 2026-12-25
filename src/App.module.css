@@ -191,3 +191,5 @@
   65% { transform: scale(1.15) rotate(8deg); }
   100% { transform: scale(1) rotate(0); }
 }
+
+.app[data-screen="base"] { min-height:100svh; padding:110px 12px 30px; }

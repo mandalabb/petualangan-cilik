@@ -49,3 +49,5 @@ Konfigurasi hanya berlaku jika Cloudflare mengambil cabang dan direktori yang me
 
 1. Baseline `f441a3f` dari cabang Alpha v0.1. Instalasi bersih, tipe, lint, 20 uji unit dan build lulus. Audit awal menemukan empat entri moderat pada rantai build PWA.
 2. Mixer, efek, audio berdasarkan layar, narasi lokal jika tersedia, dan transisi dengan reduced motion. Musik pembuka orisinal terkompresi. Musik lain mengikuti ketersediaan manifest.
+3. Skema v3 dan modul XP, koin, misi dan transaksi hadiah mulai terhubung. Misi harian, wilayah, permainan, kemampuan, dan dunia nyata berbasis catatan sesi atau pencatatan anak.
+4. Markas dengan album, toko, inventaris, dekorasi, aksesori, ensiklopedia dan tiga jenis peliharaan. Verifikasi integrasi dilanjutkan setelah navigasi dan registry baru.

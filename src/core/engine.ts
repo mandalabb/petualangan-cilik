@@ -1,7 +1,10 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { effect } from './audio'
 
-export type GameProps = { level: number; sound: boolean; paused: boolean; finish: () => void }
+export type GameProps = {
+  level: number; sound: boolean; paused: boolean; finish: () => void
+  attempt?: (correct:boolean, first:boolean, hint?:boolean) => void
+}
 export function shuffle<T>(input: readonly T[]) {
   const result = [...input]
   for (let i = result.length - 1; i > 0; i--) {
@@ -14,14 +17,17 @@ export function choices<T>(answer: T, all: T[]) {
   return shuffle([answer, ...shuffle(all.filter((x) => x !== answer)).slice(0, 2)])
 }
 
-export function useRounds<T>(make: () => T[], { sound, finish }: GameProps) {
+export function useRounds<T>(make: () => T[], { sound, finish, attempt }: GameProps) {
   const [rounds] = useState(make)
   const [index, setIndex] = useState(0)
   const [state, setState] = useState<'ready' | 'retry' | 'correct'>('ready')
+  const tried = useRef(false)
   const correct = state === 'correct'
   const last = index === rounds.length - 1
   function answer(ok: boolean) {
     if (correct) return
+    attempt?.(ok, !tried.current, !ok)
+    tried.current = true
     if (sound) effect(ok ? 'correct' : 'retry')
     setState(ok ? 'correct' : 'retry')
   }
@@ -30,6 +36,7 @@ export function useRounds<T>(make: () => T[], { sound, finish }: GameProps) {
     if (last) finish()
     else {
       setIndex((i) => i + 1)
+      tried.current = false
       setState('ready')
     }
   }

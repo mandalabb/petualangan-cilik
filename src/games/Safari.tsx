@@ -8,30 +8,35 @@ import s from './Games.module.css'
 
 type Animal = (typeof animals)[number]
 export function Safari(props: GameProps) {
-  const sequence = useRounds(safariRounds, props)
+  const sequence = useRounds(safariRounds, {...props, attempt:undefined})
   return (
     <Round round={sequence} fact="Semua pasangan tepat!" hint="Coba pasangan lain, yuk!">
-      <Pairs key={sequence.index} sequence={sequence} sound={props.sound} />
+      <Pairs key={sequence.index} sequence={sequence} sound={props.sound} attempt={props.attempt} />
     </Round>
   )
 }
 
 function Pairs({
   sequence,
-  sound,
+  sound, attempt,
 }: {
   sequence: ReturnType<typeof useRounds<ReturnType<typeof safariRounds>[number]>>
   sound: boolean
+  attempt?: GameProps["attempt"]
 }) {
   const [selected, select] = useState<Animal>()
   const [matched, setMatched] = useState<Animal[]>([])
   const [message, setMessage] = useState('Pilih satwa di kiri dahulu.')
+  const [missed, setMissed] = useState<Animal[]>([])
   const { index, item } = sequence
   function pair(animal: Animal) {
     if (animal !== selected) {
+      attempt?.(false,false,true)
+      if(selected)setMissed([...missed,selected])
       setMessage('Hampir! Pilih yang lain, ya.')
       return
     }
+    attempt?.(true, !missed.includes(animal))
     const next = [...matched, animal]
     setMatched(next)
     setMessage(animal.facts[index])
