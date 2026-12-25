@@ -55,4 +55,23 @@ Konfigurasi hanya berlaku jika Cloudflare mengambil cabang dan direktori yang me
 6. Sesi mencatat jawaban pertama, percobaan, bantuan, durasi dan tingkat secara terpisah tiap permainan. Daftar rekomendasi mengikuti sesi terbaru dan dapat diganti sebelum mulai bermain.
 7. Dashboard dengan statistik, riwayat, batas harian, kategori, dan PIN lokal opsional. Sesi yang ditinggalkan lewat peta tetap mencatat waktu tanpa memberi hadiah.
 8. PWA menampilkan status siap offline dan pilihan untuk memuat versi baru. Lazy loading menggunakan berkas yang dipra-cache saat pemasangan.
-9. Uji unit progres, XP, klaim, inventaris, rekomendasi dan pembentukan soal ditambahkan. Audit bersih dengan override `glob@14.0.9` terbatas pada Workbox. Firefox dan WebKit tidak terpasang karena CDN merespons HTTP 403. Suite Chromium lengkap sedang diverifikasi.
+9. Uji unit progres, XP, klaim, inventaris, rekomendasi dan pembentukan soal ditambahkan. Audit bersih dengan override `glob@14.0.9` terbatas pada Workbox. Firefox dan WebKit tidak terpasang karena CDN merespons HTTP 403. Suite Chromium lengkap dicatat di bawah.
+
+### Verifikasi akhir Alpha v0.3
+
+| Pemeriksaan | Hasil |
+| --- | --- |
+| Node.js dan instalasi | Node.js 24.22.3. `npm ci` lulus dari lockfile versi baru |
+| Pemeriksaan tipe dan lint | Lulus |
+| Vitest | 29/29 lulus |
+| Playwright Chromium 156 | 33/33 lulus pada desktop 1440×900, tablet 768×1024, dan HP 375×812 |
+| Audit dependensi | 0 kerentanan yang dilaporkan setelah override Workbox |
+| Build Vite dan PWA | `dist` sekitar 3,73 MiB. Workbox menyiapkan 94 entri sebesar 3.787,35 KiB. JS awal 269,34 kB atau 86,54 kB gzip |
+| Aset audio | Sekitar 1,03 MiB untuk musik, ambience, dan kosakata Inggris |
+| Cloudflare | Wrangler 4.177.0 dry-run dari salinan bersih berhasil membuat build dan membaca 99 berkas |
+
+Suite menguji penyelesaian 15 permainan, hadiah sesi, Markas dan adopsi, pembelian dan pemasangan aksesori, klaim misi, preferensi suara, serta progres dan audio offline. Pemeriksaan tambahan Chromium memverifikasi batas harian setelah reload dan pembatasan wilayah. Peta, Markas, serta Labirin diperiksa pada tiga ukuran layar. Simulasi pembaruan dari build Alpha v0.1 ke v0.3 pada origin yang sama mempertahankan profil dan bintang di IndexedDB. Tombol pembaruan PWA berhasil mengaktifkan service worker baru dan memuat ulang aplikasi.
+
+Firefox dan WebKit masih belum terverifikasi karena CDN Playwright menolak unduhan dengan HTTP 403. Narasi Indonesia bergantung pada suara lokal browser. Petunjuk dan motivasi selalu tersedia dalam teks. Durasi ronde dapat hilang bila tab ditutup paksa sebelum sesi tercatat. Batas dan PIN perangkat juga mengikuti penyimpanan lokal.
+
+Draft PR #2 menargetkan cabang Alpha v0.1 sebagai baseline review. Build produksi aktif menunggu persetujuan pemilik.

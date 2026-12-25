@@ -31,6 +31,8 @@ npm run preview
 - Untuk mencoba PWA, gunakan build produksi melalui preview di localhost atau HTTPS. Buka saat terhubung lalu tunggu service worker aktif. Putuskan koneksi dan muat ulang di alamat yang sama. Mode dev tidak memasang service worker. Dukungan pemasangan ke layar utama mengikuti browser.
 - `wrangler.jsonc` menunjuk ke `dist/` untuk Cloudflare Workers Static Assets. Build hanya menyiapkan berkas lokal.
 
+Untuk menguji Firefox dan WebKit pada lingkungan yang memiliki kedua browser Playwright, jalankan `npx playwright install firefox webkit` lalu `PLAYWRIGHT_CROSS_BROWSER=1 npm run e2e`.
+
 ## Untuk orang tua
 
 - Buka **Orang Tua** dari layar pembuka atau ikon keluarga di peta. Ringkasan mencakup waktu aktif, sesi, riwayat, ketepatan jawaban pertama dan seluruh percobaan, serta saran tingkat. Orang tua dapat mengatur wilayah, jeda sesi, batas harian, dan PIN lokal opsional. Waktu dihitung dari sesi selesai atau sesi yang ditutup melalui tombol kembali ke peta. Menutup tab saat bermain dapat menghilangkan waktu ronde aktif. Statistik bukan penilaian akademik.
