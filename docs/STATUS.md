@@ -8,4 +8,6 @@
 
 4. Selesai — engine ronde, bintang, IndexedDB, preferensi, migrasi, audio. Typecheck, lint dan 11 uji Vitest lulus termasuk transaksi bersamaan dan rollback.
 
-Sedang dikerjakan — lima permainan dan bank soal. Integrasi dan uji browser menyusul.
+5. Selesai — lima modul permainan, registry, bank materi dan contoh visual. Typecheck, lint dan 20 uji Vitest lulus termasuk dek dan bank soal acak.
+
+Sedang dikerjakan — integrasi layar, orang tua, jeda dan backup. Belum diuji di browser.

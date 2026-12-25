@@ -1,0 +1,82 @@
+import { useState } from 'react'
+import { useRounds, type GameProps } from '../core/engine'
+import { pop } from '../core/audio'
+import { Pic } from '../ui/Pic'
+import { Round } from './Round'
+import { animals, categories, safariRounds } from './bank'
+import s from './Games.module.css'
+
+type Animal = (typeof animals)[number]
+export function Safari(props: GameProps) {
+  const sequence = useRounds(safariRounds, props)
+  return (
+    <Round round={sequence} fact="Semua pasangan tepat!" hint="Coba pasangan lain, yuk!">
+      <Pairs key={sequence.index} sequence={sequence} sound={props.sound} />
+    </Round>
+  )
+}
+
+function Pairs({
+  sequence,
+  sound,
+}: {
+  sequence: ReturnType<typeof useRounds<ReturnType<typeof safariRounds>[number]>>
+  sound: boolean
+}) {
+  const [selected, select] = useState<Animal>()
+  const [matched, setMatched] = useState<Animal[]>([])
+  const [message, setMessage] = useState('Pilih satwa di kiri dahulu.')
+  const { index, item } = sequence
+  function pair(animal: Animal) {
+    if (animal !== selected) {
+      setMessage('Hampir! Pilih yang lain, ya.')
+      return
+    }
+    const next = [...matched, animal]
+    setMatched(next)
+    setMessage(animal.facts[index])
+    select(undefined)
+    if (next.length === animals.length) sequence.answer(true)
+    else if (sound) pop()
+  }
+  return (
+    <>
+      <h3>Cocokkan {categories[index].toLowerCase()} satwa</h3>
+      <div className={s.pairs}>
+        <div>
+          {item.left.map((a) => (
+            <button
+              key={a.name}
+              aria-pressed={a === selected}
+              aria-label={a.name}
+              disabled={matched.includes(a)}
+              data-good={matched.includes(a)}
+              onClick={() => {
+                select(a)
+                setMessage('Pilih pasangannya di kanan.')
+              }}
+            >
+              <Pic icon={a.icon} size="2.7em" />
+              {matched.includes(a) && <b>{matched.indexOf(a) + 1}</b>}
+            </button>
+          ))}
+        </div>
+        <div>
+          {item.right.map(({ animal, label, icon }) => (
+            <button
+              key={label}
+              disabled={!selected || matched.includes(animal)}
+              data-good={matched.includes(animal)}
+              onClick={() => pair(animal)}
+            >
+              {icon && <Pic icon={icon} size="1.65em" />}
+              {label}
+              {matched.includes(animal) && <b>{matched.indexOf(animal) + 1}</b>}
+            </button>
+          ))}
+        </div>
+      </div>
+      <p role="status">{message}</p>
+    </>
+  )
+}

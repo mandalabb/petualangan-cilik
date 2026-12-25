@@ -1,0 +1,201 @@
+.track {
+  display: flex;
+  gap: 6px;
+  width: min(80%, 340px);
+  margin: 0 auto 5px;
+}
+.track i {
+  flex: 1;
+  height: 10px;
+  background: #eadcb6;
+  border-radius: 30px;
+}
+.track [data-active='true'] {
+  background: #ffb01d;
+}
+.track [data-done='true'] {
+  background: #41b969;
+}
+.feedback:not(:empty) {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+}
+.feedback p {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #126340;
+  line-height: 1.3;
+}
+.feedback svg {
+  flex: none;
+}
+.choices {
+  display: flex;
+  justify-content: center;
+  gap: clamp(8px, 2vw, 20px);
+  width: 100%;
+}
+.choices button,
+.deck button,
+.pairs button {
+  border: 3px solid #eabd75;
+  border-radius: 20px;
+  background: #fffbeb;
+  padding: 3px;
+  box-shadow: 0 4px #c68841;
+}
+.choices button {
+  font: 400 40px var(--display);
+  width: min(30%, 128px);
+  aspect-ratio: 1;
+  flex-direction: column;
+  gap: 3px;
+}
+.choices button[data-good='true'],
+.deck button[data-good='true'],
+.pairs button[data-good='true'] {
+  background: #d8ffc1;
+  border-color: #55b752;
+  box-shadow: 0 4px #338447;
+  color: #145631;
+}
+.orchard {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  padding: 20px 8px;
+  gap: 10px 7px;
+  width: 100%;
+  border-radius: 25px;
+  background: linear-gradient(#b6edff, #e5fcca 60%, #afe268);
+}
+.orchard span {
+  font-size: clamp(37px, 10vw, 70px);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+.orchard strong {
+  font-size: 0.75em;
+}
+.orchard b,
+.pairs b {
+  position: absolute;
+  bottom: -4px;
+  right: -3px;
+  font: 400 21px var(--display);
+  background: #fff8d5;
+  border-radius: 30px;
+  min-width: 1.27em;
+  box-shadow: 0 2px 3px #552c0059;
+}
+.removed img {
+  opacity: 0.5;
+}
+.removed:after {
+  content: '';
+  position: absolute;
+  inset: 46% 0;
+  background: #542522;
+  rotate: -45deg;
+  border-radius: 10px;
+}
+.listen {
+  font: 400 32px var(--display);
+  background: #1061ab;
+  color: white;
+  box-shadow: 0 4px #063667;
+  padding: 10px 26px;
+}
+.space {
+  display: grid;
+  gap: 25px;
+  width: 100%;
+  background:
+    radial-gradient(1px 1px at 10px 20px, #fff, transparent) 0 0/39px 41px,
+    linear-gradient(135deg, #232557, #573583);
+  border-radius: 24px;
+  padding: 25px 6px;
+  color: white;
+}
+.space h3 {
+  padding: 0 10px;
+}
+.space button {
+  font: 900 clamp(13px, 3.4vw, 18px) var(--body);
+  padding: 8px 0;
+}
+.space button img,
+.space i {
+  width: clamp(45px, 15vw, 84px) !important;
+  height: clamp(45px, 15vw, 84px) !important;
+}
+.space i {
+  display: block;
+  border-radius: 100%;
+  box-shadow: inset -10px -8px 9px #43223a52;
+}
+.mars {
+  background:
+    radial-gradient(circle at 29% 30%, #b94732 0 10%, transparent 11%),
+    radial-gradient(circle at 50% 70%, #c25139 0 14%, transparent 15%), #f4774b;
+}
+.jupiter {
+  background:
+    radial-gradient(ellipse 17% 8% at 63% 68%, #a33124 80%, transparent),
+    repeating-linear-gradient(8deg, #efbe8f 0 8%, #c77f63 9% 17%, #ffe4be 18% 26%);
+}
+.deck {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(4, 1fr);
+  width: min(100%, 450px, 57svh);
+}
+.deck[data-small='true'] {
+  grid-template-columns: 1fr 1fr;
+  width: min(65%, 280px, 40svh);
+}
+.deck button {
+  width: 100%;
+  aspect-ratio: 1;
+  padding: 0;
+}
+.deck button[aria-pressed='false'] {
+  background: linear-gradient(140deg, #ba82ff, #7137bc);
+  box-shadow: 0 4px #502586;
+  border-color: #ecceff;
+  color: white;
+}
+.pairs {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  gap: 20px;
+  width: min(100%, 440px);
+}
+.pairs div {
+  display: grid;
+  grid-template-rows: repeat(3, 1fr);
+  gap: 10px;
+}
+.pairs button {
+  position: relative;
+  font-size: clamp(15px, 3vw, 18px);
+  height: clamp(62px, 10svh, 85px);
+  line-height: 1.1;
+}
+.pairs button[aria-pressed='true'] {
+  background: #c6efff;
+  border-color: #1b83b4;
+  box-shadow: 0 4px #0c4f74;
+}
+@media (max-width: 400px) {
+  .pairs {
+    gap: 12px;
+  }
+  .choices button,
+  .deck button {
+    border-radius: 15px;
+  }
+}
