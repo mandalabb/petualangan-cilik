@@ -24,8 +24,9 @@
   color: #24470b;
 }
 .swatch {
-  min-width: 53px;
-  min-height: 53px;
+  min-width: 60px;
+  min-height: 60px;
+  background-image: none;
   border: 2px solid #362c1d;
 }
 .drop {
@@ -34,35 +35,44 @@
   font-size: 0.85rem;
 }
 .tank {
-  height: 150px;
-  width: 180px;
+  height: 174px;
+  width: min(212px, 100%);
   position: relative;
   overflow: hidden;
-  border-radius: 12px 12px 32px 32px;
+  border-radius: 12px 12px 30px 30px;
   border: 3px solid #74afb9;
-  background: linear-gradient(#fffbec 22%, #8adbe7 23%, #50b7d7);
+  background: linear-gradient(#fff7e1 43%, #96e5ee 43%, #429dc1);
 }
-.tank span {
-  font-size: 2.2rem;
+.tank img {
   position: absolute;
-  top: 0;
+  top: 1px;
   left: 50%;
-  translate: -50% 0;
-  transition: top 0.65s ease-in;
+  transform: translate(-50%, var(--fall, 0px));
+  object-fit: contain;
+  filter: drop-shadow(0 2px 2px #153c5560);
 }
-.tank[data-position='surface'] span {
-  top: 18%;
-  transition-timing-function: ease-out;
+.tank[data-position='surface'] img {
+  --fall: 51px;
+  animation: drop-object 0.65s ease-out;
 }
-.tank[data-position='bottom'] span {
-  top: 65%;
+.tank[data-position='bottom'] img {
+  --fall: 95px;
+  animation: drop-object 0.65s ease-in;
+}
+@keyframes drop-object {
+  from {
+    transform: translate(-50%, 0);
+  }
+  to {
+    transform: translate(-50%, var(--fall));
+  }
 }
 .maze {
   display: grid;
   width: min(100%, 300px);
   gap: 3px;
 }
-.maze span {
+.maze > span {
   display: grid;
   place-items: center;
   aspect-ratio: 1;
@@ -72,4 +82,8 @@
 }
 .maze [data-path='true'] {
   background: #ffe8ac;
+}
+
+:global([data-graphics='lite']) .tank img {
+  filter: none;
 }

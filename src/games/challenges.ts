@@ -19,7 +19,7 @@ export const subjects = {
   ],
   recycle: [
     ['🍌', 'Kulit pisang', 'Sisa makanan'],
-    ['🍃', 'Daun kering', 'Sisa makanan'],
+    ['🥕', 'Potongan wortel', 'Sisa makanan'],
     ['📄', 'Kertas bersih', 'Kertas'],
     ['📦', 'Kardus kering', 'Kertas'],
     ['🧴', 'Botol plastik kosong', 'Plastik'],
@@ -35,12 +35,42 @@ export const subjects = {
   ],
 }
 export const floatObjects = [
-  ['🪨', 'Batu padat', false],
-  ['🪵', 'Kayu kering', true],
-  ['🧊', 'Es batu', true],
-  ['🪙', 'Koin logam', false],
-  ['🍎', 'Apel utuh', true],
-  ['🧱', 'Batu bata', false],
+  {
+    id: 'stone',
+    label: 'Batu granit',
+    floats: false,
+    explanation: 'Granit lebih rapat daripada air, jadi batu turun ke dasar.',
+  },
+  {
+    id: 'pine',
+    label: 'Balok pinus kering',
+    floats: true,
+    explanation: 'Pinus kering lebih ringan daripada air dengan ukuran yang sama.',
+  },
+  {
+    id: 'ice',
+    label: 'Es batu',
+    floats: true,
+    explanation: 'Es lebih renggang daripada air cair. Sebagian es muncul di atas air.',
+  },
+  {
+    id: 'coin',
+    label: 'Koin logam padat',
+    floats: false,
+    explanation: 'Koin lebih rapat daripada air, jadi koin turun ke dasar.',
+  },
+  {
+    id: 'apple',
+    label: 'Apel utuh',
+    floats: true,
+    explanation: 'Ada banyak ruang kecil berisi udara di dalam apel. Apel ini terapung.',
+  },
+  {
+    id: 'brick',
+    label: 'Batu bata padat',
+    floats: false,
+    explanation: 'Bata padat lebih rapat daripada air, jadi bata turun ke dasar.',
+  },
 ] as const
 export const englishSpelling = [
   ['🐱', 'kucing', 'cat'],
@@ -54,7 +84,14 @@ export const englishSpelling = [
   ['🌺', 'bunga', 'flower'],
   ['🐰', 'kelinci', 'rabbit'],
 ]
-const symbols = ['🔵', '🔺', '🟨', '💚', '⭐']
+export const patternLabels = {
+  '🔵': 'Lingkaran biru',
+  '🔺': 'Segitiga merah',
+  '🟨': 'Persegi kuning',
+  '💚': 'Hati hijau',
+  '⭐': 'Bintang',
+}
+const symbols = Object.keys(patternLabels) as (keyof typeof patternLabels)[]
 export function trainRounds(level: number) {
   return Array.from({ length: 3 + level }, (_, i) => {
     const step = (i % 2 ? -1 : 1) * (level + 1)

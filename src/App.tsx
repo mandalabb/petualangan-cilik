@@ -1,4 +1,5 @@
-import { Suspense, useCallback, useEffect, useRef, useState } from 'react'
+import { encouragement } from './core/narration'
+import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import {
   House,
   UsersRound,
@@ -13,6 +14,7 @@ import {
 } from 'lucide-react'
 import { Welcome, ProfileForm, WorldMap } from './ui/Adventure'
 import { Modal, Briefing, Settings, Parent } from './ui/Controls'
+import { FullscreenButton } from './ui/FullscreenButton'
 import { Pic } from './ui/Pic'
 import { games } from './games/registry'
 import {
@@ -20,6 +22,7 @@ import {
   audioScene,
   configureAudio,
   narrate,
+  stopVoice,
   effect,
   pop,
   syncAudioVisibility,
@@ -34,11 +37,6 @@ import { useBreak } from './core/useBreak'
 import s from './App.module.css'
 
 type Screen = 'home' | 'map' | 'play' | 'reward' | 'base'
-const encouragement = [
-  'Kamu tekun mencoba!',
-  'Langkah kecil, hasil hebat!',
-  'Ayo ceritakan hal baru yang kamu temukan.',
-]
 type Panel = 'profile' | 'parent' | 'settings' | 'start' | 'pause' | 'break' | 'mission'
 
 export function App() {
@@ -57,11 +55,18 @@ export function App() {
   const [volatile, setVolatile] = useState(false)
   const [message, setMessage] = useState('')
   const today = dayKey()
-  const usedToday = Object.values(data?.sessions ?? {})
-    .filter((item) => dayKey(new Date(item.date)) === today)
-    .reduce((sum, item) => sum + item.seconds, 0)
+  const usedToday = useMemo(() => {
+    if (!prefs.daily) return 0
+    return Object.values(data?.sessions ?? {}).reduce(
+      (sum, item) => sum + (dayKey(new Date(item.date)) === today ? item.seconds : 0),
+      0,
+    )
+  }, [data?.sessions, prefs.daily, today])
   const [dailyStop, setDailyStop] = useState(false)
-  const pause = useCallback((due: boolean) => setPanel(due ? 'break' : 'pause'), [])
+  const pause = useCallback((due: boolean) => {
+    stopVoice()
+    setPanel(due ? 'break' : 'pause')
+  }, [])
   useEffect(() => {
     if (screen !== 'play' || panel || !session.current) return
     const current = session.current
@@ -79,6 +84,7 @@ export function App() {
     const remaining = prefs.daily * 60 - usedToday - session.current.stats.seconds
     const timeout = window.setTimeout(
       () => {
+        stopVoice()
         setDailyStop(true)
         setPanel('break')
       },
@@ -127,6 +133,7 @@ export function App() {
     setPrefs(next)
   }
   function go(next: Screen) {
+    stopVoice()
     if (panel === 'break') resetTime()
     setPanel(undefined)
     effect('navigation')
@@ -213,6 +220,8 @@ export function App() {
           volatile ? 'Cadangan dipulihkan untuk sesi ini saja.' : 'Cadangan berhasil dipulihkan.',
         )
       if (cue) effect(cue)
+      if (cue === 'mission' && result && result.claims.length > (data?.claims.length ?? 0))
+        void narrate('mission')
       if (result && data && rank(result.xp).level > rank(data.xp).level) effect('level')
       if (next) go(next)
     } catch {
@@ -223,6 +232,7 @@ export function App() {
     }
   }
   const back = () => {
+    stopVoice()
     if (panel === 'break') resetTime()
     setPanel(undefined)
   }
@@ -243,6 +253,7 @@ export function App() {
       }}
       className={s.app}
       data-reduced={prefs.reduced}
+      data-graphics={prefs.graphics}
       data-screen={screen}
     >
       <header className={s.header}>
@@ -270,6 +281,7 @@ export function App() {
         )}
         <div>
           {screen === 'map' && parentButton}
+          <FullscreenButton notice={setMessage} />
           <button
             aria-label={prefs.sound ? 'Matikan suara' : 'Aktifkan suara'}
             onClick={() => change({ ...prefs, sound: !prefs.sound })}
@@ -347,20 +359,28 @@ export function App() {
           <div className={s.celebration} aria-hidden="true">
             <Pic icon="🌟" size="94px" />
             <Pic icon="🦧" size="60px" />
-            <i />
-            <i />
-            <i />
-            <i />
-            <i />
+            {prefs.graphics !== 'lite' && (
+              <>
+                <i />
+                <i />
+                <i />
+              </>
+            )}
+            {prefs.graphics === 'high' && (
+              <>
+                <i />
+                <i />
+              </>
+            )}
           </div>
           <h2>Hebat, {data.profile.name}!</h2>
           <p>{catalog[id].game} selesai.</p>
           <h3>+1 bintang</h3>
           <p className={s.coin}>🪙 +3 koin · +10 XP</p>
-          <p>{encouragement[totalStars(data) % encouragement.length]}</p>
+          <p>{encouragement[totalStars(data) % encouragement.length].text}</p>
           <button
-            onClick={() => {
-              if (!narrate(encouragement[totalStars(data) % encouragement.length]))
+            onClick={async () => {
+              if (!(await narrate(encouragement[totalStars(data) % encouragement.length].clip)))
                 setMessage('Kata penyemangat dapat dibaca di layar.')
             }}
           >
@@ -369,14 +389,14 @@ export function App() {
           <small>
             Level {rank(data.xp).level} · {rank(data.xp).title}
           </small>
-          <button className="primary" onClick={() => go('map')}>
-            <Map />
-            Kembali ke peta
-          </button>
-          <button onClick={() => begin(level)}>
-            <RotateCcw />
-            Main lagi
-          </button>
+          <div className={s.rewardActions}>
+            <button className="primary" onClick={() => go('map')}>
+              <Map /> Kembali ke peta
+            </button>
+            <button onClick={() => begin(level)}>
+              <RotateCcw /> Main lagi
+            </button>
+          </div>
         </section>
       )}
       {panel && (

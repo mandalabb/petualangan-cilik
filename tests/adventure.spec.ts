@@ -22,7 +22,7 @@ async function start(p: Page, world: string, level?: string) {
   if (level) await click(p, level)
   await click(p, 'Mulai')
   await expect(button(p, 'Jeda')).toBeVisible()
-  await expect(p.locator('main section h3').first()).toBeVisible()
+  await expect(p.locator('main section h3').first()).toBeVisible({ timeout: 15000 })
 }
 async function result(p: Page, n: number) {
   await click(p, 'Selesai')

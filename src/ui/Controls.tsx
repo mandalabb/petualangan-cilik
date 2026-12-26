@@ -4,7 +4,13 @@ import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Download, Upload, Star, Play, X, Volume2, Wind, Timer } from 'lucide-react'
 import { catalog, difficulties, gameIds, regions, worlds, type GameId } from '../core/worlds'
 import { migrate, totalStars, type Progress } from '../core/progress'
-import { downloadBackup, limits, type Preferences } from '../core/storage'
+import {
+  downloadBackup,
+  graphicsModes,
+  limits,
+  type GraphicsMode,
+  type Preferences,
+} from '../core/storage'
 import { Pic } from './Pic'
 import s from './Controls.module.css'
 
@@ -103,9 +109,22 @@ export function Settings({ prefs, change }: SettingsProps) {
           />
         </label>
       ))}
+      <label className={s.setting}>
+        Mode grafis
+        <select
+          value={prefs.graphics}
+          onChange={(e) => change({ ...prefs, graphics: e.target.value as GraphicsMode })}
+        >
+          {Object.entries(graphicsModes).map(([mode, label]) => (
+            <option key={mode} value={mode}>
+              {label}
+            </option>
+          ))}
+        </select>
+      </label>
       {!prefs.pin && <Limit prefs={prefs} change={change} />}
       <small>Waktu dihitung saat bermain. Setelah jeda, kamu bisa melanjutkan permainan.</small>
-      <small>Petualangan Cilik · Alpha v0.3</small>
+      <small>Petualangan Cilik · Alpha v0.3.1</small>
     </>
   )
 }
@@ -354,13 +373,11 @@ export function Briefing({
       <Pic icon={world.icon} size="90px" />
       <h2>{world.game}</h2>
       <p>{world.intro}</p>
-      <button onClick={() => setVoiceMissing(!narrate(world.intro))}>
+      <button onClick={async () => setVoiceMissing(!(await narrate('instruction-' + id)))}>
         <Volume2 /> Dengarkan petunjuk
       </button>
       {voiceMissing && (
-        <small role="status">
-          Suara Indonesia lokal belum tersedia. Petunjuk bisa dibaca di atas.
-        </small>
+        <small role="status">Audio belum bisa diputar. Petunjuk bisa dibaca di atas.</small>
       )}
       {
         <div className={s.actions}>

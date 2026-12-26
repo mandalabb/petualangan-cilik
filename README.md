@@ -1,4 +1,4 @@
-# Petualangan Cilik · Alpha v0.3
+# Petualangan Cilik · Alpha v0.3.1
 
 Petualangan belajar berbahasa Indonesia untuk satu anak usia 6–7 tahun. Lima wilayah dan 15 permainan singkat, dengan misi, Markas Petualang, dan ringkasan untuk orang tua.
 
@@ -38,7 +38,11 @@ Untuk menguji Firefox dan WebKit pada lingkungan yang memiliki kedua browser Pla
 - Buka **Orang Tua** dari layar pembuka atau ikon keluarga di peta. Ringkasan mencakup waktu aktif, sesi, riwayat, ketepatan jawaban pertama dan seluruh percobaan, serta saran tingkat. Orang tua dapat mengatur wilayah, jeda sesi, batas harian, dan PIN lokal opsional. Waktu dihitung dari sesi selesai atau sesi yang ditutup melalui tombol kembali ke peta. Menutup tab saat bermain dapat menghilangkan waktu ronde aktif. Statistik bukan penilaian akademik.
 - **Cadangkan** menghasilkan JSON berisi nama panggilan, avatar, hasil sesi, misi, inventaris dan peliharaan. Simpan di tempat pribadi. Untuk berpindah perangkat, pilih **Pulihkan**, cek profil serta jumlah bintang, lalu konfirmasikan. Pemulihan mengganti seluruh profil lokal. Simpan cadangan terbaru sebelum mengganti.
 - Progres terikat pada browser, perangkat dan alamat aplikasi, termasuk port. Membersihkan data situs bisa menghapusnya. Bila IndexedDB tidak dapat dibuka, aplikasi memberi peringatan dan tetap mendukung ekspor selama sesi tersebut. Pengaturan suara, gerak, PIN dan batas disimpan terpisah dari cadangan.
-- Kosakata Inggris dibundel untuk penggunaan offline. Narasi petunjuk memakai suara Indonesia lokal browser bila tersedia. Ketuk tombol suara jika pemutaran otomatis dibatasi. Teks tetap tersedia. Tidak ada login, iklan, analitik, atau pengiriman progres ke server.
+- Kosakata Inggris dibundel untuk penggunaan offline. Narasi bahasa Indonesia diputar dari MP3 lokal. Petunjuk dan umpan balik tetap tersedia dalam teks. Ketuk tombol suara jika pemutaran otomatis dibatasi. Tidak ada login, iklan, analitik, atau pengiriman progres ke server.
+
+## Tampilan saat bermain
+
+Pilih Lite, Seimbang, atau Kualitas Tinggi di **Pengaturan**. Seimbang adalah mode awal. Tombol layar penuh tersedia dari beranda, peta, dan permainan. Jika browser tidak mendukungnya, mode fokus mengurangi ruang kosong dan bilah browser dapat tetap terlihat. Gunakan tombol yang sama atau Escape untuk keluar.
 
 ## Markas dan misi
 

@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useRounds, type GameProps } from '../core/engine'
-import { pop } from '../core/audio'
+import { answerSound } from '../core/audio'
 import { Pic } from '../ui/Pic'
 import { Round } from './Round'
 import { animals, categories, safariRounds } from './bank'
@@ -34,6 +34,7 @@ function Pairs({
   function pair(animal: Animal) {
     if (animal !== selected) {
       attempt?.(false, false, true)
+      if (sound) answerSound(false)
       if (selected) setMissed([...missed, selected])
       setMessage('Hampir! Pilih yang lain, ya.')
       return
@@ -44,7 +45,7 @@ function Pairs({
     setMessage(animal.facts[index])
     select(undefined)
     if (next.length === item.left.length) sequence.answer(true)
-    else if (sound) pop()
+    else if (sound) answerSound(true)
   }
   return (
     <>

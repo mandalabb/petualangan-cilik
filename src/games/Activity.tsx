@@ -1,6 +1,7 @@
+import { Pic } from '../ui/Pic'
 import { useEffect, useRef, useState } from 'react'
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, Volume2 } from 'lucide-react'
-import { effect, playWord } from '../core/audio'
+import { answerSound, playWord } from '../core/audio'
 import { shuffle, useRounds, type GameProps } from '../core/engine'
 import { chooseOptions, randomInt } from './random'
 import {
@@ -9,6 +10,7 @@ import {
   floatObjects,
   mazeGrid,
   patternRounds,
+  patternLabels,
   subjects,
   trainRounds,
 } from './challenges'
@@ -26,7 +28,7 @@ export function Train(props: GameProps) {
     >
       <h3>Isi gerbong kosong</h3>
       <div className={s.sequence} aria-label="Urutan gerbong">
-        🚂
+        <Pic icon="🚂" size="1.3em" />
         {sequence.map((n, i) => (
           <b key={n}>{i === slot && !round.correct ? '?' : n}</b>
         ))}
@@ -49,16 +51,19 @@ export function Pattern(props: GameProps) {
     <Round
       round={round}
       hint="Cari bagian yang berulang dari awal."
-      fact={'Pola dilanjutkan dengan ' + answer + '.'}
+      fact={'Pola dilanjutkan dengan ' + patternLabels[answer].toLowerCase() + '.'}
     >
       <h3>Bentuk apa berikutnya?</h3>
-      <div className={s.sequence}>
-        {sequence.join(' ')} <b>{round.correct ? answer : '?'}</b>
+      <div className={s.sequence} aria-label="Urutan pola">
+        {sequence.map((symbol, i) => (
+          <Pic key={i} icon={symbol} alt={patternLabels[symbol]} />
+        ))}
+        <b>{round.correct ? <Pic icon={answer} alt={patternLabels[answer]} /> : '?'}</b>
       </div>
       <div className={s.actions}>
         {options.map((n) => (
           <button key={n} disabled={round.correct} onClick={() => round.answer(n === answer)}>
-            {n}
+            <Pic icon={n} alt={patternLabels[n]} size="1.65em" />
           </button>
         ))}
       </div>
@@ -110,7 +115,7 @@ function ShopCounter({
   return (
     <>
       <h3>
-        {product} Harga {price} koin
+        <Pic icon={product} size="1.25em" /> Harga {price} koin
       </h3>
       <output>Baki berisi {sum} koin</output>
       <div className={s.actions}>
@@ -161,7 +166,7 @@ export function Builder(props: GameProps) {
       fact={word + ' berarti ' + label + '.'}
     >
       <h3>
-        {emoji} {label}
+        <Pic icon={emoji} size="1.25em" /> {label}
       </h3>
       <Spell
         key={round.index}
@@ -207,7 +212,7 @@ function Spell({
       </div>
       <button
         className={s.drop}
-        disabled={done || placed.length === word.length}
+        disabled={done}
         onClick={() => setPlaced(placed.slice(0, -1))}
         onDragOver={(e) => e.preventDefault()}
         onDrop={(e) => {
@@ -222,7 +227,7 @@ function Spell({
             setPlaced([...placed, index])
         }}
       >
-        Lepas huruf di sini atau ketuk untuk menghapus huruf terakhir
+        Lepas huruf di sini atau ketuk untuk hapus huruf terakhir
       </button>
       <button
         disabled={done || placed.length !== word.length}
@@ -262,7 +267,7 @@ export function Colors(props: GameProps) {
       </h3>
       {props.sound && (
         <>
-          <audio ref={voice} src={'/words/' + color[0] + '.mp3'} />
+          <audio ref={voice} preload="none" src={'/words/' + color[0] + '.mp3'} />
           <button onClick={() => voice.current && playWord(voice.current)}>
             <Volume2 /> Dengarkan warna
           </button>
@@ -309,7 +314,7 @@ function Match({ kind, ...props }: GameProps & { kind: keyof typeof subjects }) 
       fact={entry[1] + ' → ' + entry[2]}
     >
       <h3>
-        <span aria-hidden="true">{entry[0]}</span> {entry[1]}
+        <Pic icon={entry[0]} size="1.25em" /> {entry[1]}
       </h3>
       <div className={s.actions}>
         {options.map((label) => (
@@ -348,24 +353,32 @@ export function Habitat(props: GameProps) {
 export function FloatGame(props: GameProps) {
   const round = useRounds(() => shuffle(floatObjects).slice(0, 3 + props.level), props)
   const [prediction, predict] = useState<boolean>()
-  const [tested, setTested] = useState(false)
-  const [icon, label, floating] = round.item
+  const [trial, setTrial] = useState(0)
+  const { id, label, floats, explanation } = round.item
+  const position = trial ? (floats ? 'surface' : 'bottom') : 'above'
   return (
     <Round
       round={{
         ...round,
         next: () => {
           predict(undefined)
-          setTested(false)
+          setTrial(0)
           round.next()
         },
       }}
-      hint="Lihat tempat benda berhenti dan ubah tebakan."
-      fact={label + (floating ? ' terapung dekat permukaan.' : ' tenggelam ke dasar.')}
+      hint={explanation + ' Coba pilih lagi.'}
+      fact={explanation}
     >
       <h3>Apa yang terjadi pada {label.toLowerCase()}?</h3>
-      <div className={s.tank} data-position={tested ? (floating ? 'surface' : 'bottom') : 'above'}>
-        <span>{icon}</span>
+      <div className={s.tank} data-position={position}>
+        <img
+          key={trial}
+          src={'/art/science/' + id + '.webp'}
+          alt={label}
+          draggable={false}
+          width="70"
+          height="70"
+        />
       </div>
       <div className={s.actions}>
         {[true, false].map((choice) => (
@@ -382,8 +395,8 @@ export function FloatGame(props: GameProps) {
       <button
         disabled={prediction === undefined || round.correct}
         onClick={() => {
-          setTested(true)
-          round.answer(prediction === floating)
+          setTrial((previous) => previous + 1)
+          round.answer(prediction === floats)
         }}
       >
         Uji di air
@@ -405,13 +418,13 @@ export function Maze({ level, finish, sound, attempt }: GameProps) {
     if (x < 0 || x >= maze.size || y < 0 || y >= maze.size || !maze.open.has(next)) {
       setBumped(true)
       attempt?.(false, false, true)
-      if (sound) effect('retry')
+      if (sound) answerSound(false)
       return
     }
     setCell(next)
     if (next === end) {
       attempt?.(true, !bumped)
-      if (sound) effect('correct')
+      if (sound) answerSound(true)
     }
   }
   const directions = [
@@ -430,7 +443,11 @@ export function Maze({ level, finish, sound, attempt }: GameProps) {
       >
         {Array.from({ length: end + 1 }, (_, i) => (
           <span key={i} data-path={maze.open.has(i)}>
-            {i === cell ? '🐰' : i === end ? '🥕' : ''}
+            {i === cell ? (
+              <Pic icon="🐰" alt="Kelinci" size="65%" />
+            ) : i === end ? (
+              <Pic icon="🥕" alt="Wortel" size="65%" />
+            ) : null}
           </span>
         ))}
       </div>

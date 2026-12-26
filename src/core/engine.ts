@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react'
-import { effect } from './audio'
+import { answerSound, stopVoice } from './audio'
 
 export type GameProps = {
   level: number
@@ -31,11 +31,12 @@ export function useRounds<T>(make: () => T[], { sound, finish, attempt }: GamePr
     if (correct) return
     attempt?.(ok, !tried.current, !ok)
     tried.current = true
-    if (sound) effect(ok ? 'correct' : 'retry')
+    if (sound) answerSound(ok)
     setState(ok ? 'correct' : 'retry')
   }
   function next() {
     if (!correct) return
+    stopVoice()
     if (last) finish()
     else {
       setIndex((i) => i + 1)

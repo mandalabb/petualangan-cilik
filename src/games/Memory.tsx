@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { Gem } from 'lucide-react'
 import { makeDeck } from './bank'
 import { Pic } from '../ui/Pic'
-import { effect } from '../core/audio'
+import { answerSound, effect } from '../core/audio'
 import type { GameProps } from '../core/engine'
 import s from './Games.module.css'
 
@@ -23,13 +23,13 @@ export function Memory({ level, sound, finish, paused, attempt }: GameProps) {
     if (open.length === 1 && deck[open[0]] === deck[index]) {
       attempt?.(true, !missed.includes(deck[index]))
       setMatched([...matched, ...open, index])
-      if (sound) effect('correct')
+      if (sound) answerSound(true)
       setOpen([])
     } else {
       if (open.length) {
         attempt?.(false, false)
         setMissed([...missed, deck[open[0]], deck[index]])
-        if (sound) effect('retry')
+        if (sound) answerSound(false)
       }
       setOpen([...open, index])
     }

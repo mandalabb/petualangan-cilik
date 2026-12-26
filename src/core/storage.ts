@@ -50,7 +50,14 @@ export function progressStore(change?: (current?: Progress) => Progress) {
 }
 
 export const limits = [0, 5, 10, 15, 20, 30]
+export const graphicsModes = {
+  lite: 'Lite',
+  balanced: 'Seimbang',
+  high: 'Kualitas Tinggi',
+} as const
+export type GraphicsMode = keyof typeof graphicsModes
 export type Preferences = Mix & {
+  graphics: GraphicsMode
   reduced: boolean
   minutes: number
   daily: number
@@ -60,6 +67,7 @@ export type Preferences = Mix & {
 export function preferences(): Preferences {
   const defaults: Preferences = {
     ...defaultMix,
+    graphics: 'balanced',
     reduced: false,
     minutes: 15,
     daily: 0,
@@ -77,6 +85,10 @@ export function preferences(): Preferences {
       music: volume('music'),
       effects: volume('effects'),
       voice: volume('voice'),
+      graphics:
+        typeof value.graphics === 'string' && Object.hasOwn(graphicsModes, value.graphics)
+          ? (value.graphics as GraphicsMode)
+          : defaults.graphics,
       daily: [0, 15, 30, 45, 60].includes(value.daily) ? value.daily : 0,
       disabled: Array.isArray(value.disabled)
         ? regions.filter((id) => value.disabled.includes(id))

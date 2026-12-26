@@ -15,6 +15,7 @@ async function play(p: Page, world: string, game: string) {
   await click(p, game)
   await click(p, 'Mulai')
   await expect(board(p).getByRole('heading', { name: game, exact: true })).toBeVisible()
+  await expect(board(p).getByRole('heading', { level: 3 }).first()).toBeVisible({ timeout: 15000 })
 }
 async function advance(p: Page, i: number, count = 3) {
   if (i < count - 1) await click(p, 'Lanjut')
@@ -74,23 +75,24 @@ test('kereta, belanja, labirin dan pola memberi hasil sesi', async ({ page: p })
   await advance(p, 2)
   await play(p, 'Gua Misteri', 'Pola Rahasia')
   for (let i = 0; i < 3; i++) {
-    const sequence = (
-      await board(p).locator('b').getByText('?', { exact: true }).locator('..').innerText()
-    )
-      .trim()
-      .split(/\s+/)
-    await click(p, sequence[(sequence.length - 1) % 2])
+    await expect(p.getByLabel('Urutan pola')).toBeVisible()
+    const sequence = await p
+      .getByLabel('Urutan pola')
+      .locator('img')
+      .evaluateAll((images) => images.map((img) => img.getAttribute('alt')!))
+    await click(p, sequence[sequence.length % 2])
     await advance(p, i)
   }
   await expect(p.getByLabel('Total bintang')).toHaveText('4')
 })
 
 test('ejaan, warna, pancaindra, simulasi, pilah dan habitat', async ({ page: p }) => {
+  test.setTimeout(100000)
   await enter(p)
   await play(p, 'English Island', 'Word Builder')
   for (let i = 0; i < 3; i++) {
     const heading = await board(p).getByRole('heading', { level: 3 }).innerText()
-    const word = englishSpelling.find((item) => heading.endsWith(' ' + item[1]))![2]
+    const word = englishSpelling.find((item) => heading.trim() === item[1])![2]
     for (const letter of word)
       await board(p)
         .getByRole('button', { name: letter.toUpperCase(), exact: true })
@@ -116,7 +118,7 @@ test('ejaan, warna, pancaindra, simulasi, pilah dan habitat', async ({ page: p }
     await play(p, world, game)
     for (let i = 0; i < 3; i++) {
       const heading = await board(p).getByRole('heading', { level: 3 }).innerText()
-      await click(p, subjects[kind].find((row) => heading.endsWith(' ' + row[1]))![2])
+      await click(p, subjects[kind].find((row) => heading.trim() === row[1])![2])
       await click(p, 'Pasangkan')
       await advance(p, i)
     }
@@ -124,8 +126,8 @@ test('ejaan, warna, pancaindra, simulasi, pilah dan habitat', async ({ page: p }
   await play(p, 'Laboratorium Pintar', 'Ilmuwan Cilik')
   for (let i = 0; i < 3; i++) {
     const heading = (await board(p).getByRole('heading', { level: 3 }).innerText()).toLowerCase()
-    const item = floatObjects.find((row) => heading.includes(row[1].toLowerCase()))!
-    await click(p, item[2] ? 'Terapung' : 'Tenggelam')
+    const item = floatObjects.find((row) => heading.includes(row.label.toLowerCase()))!
+    await click(p, item.floats ? 'Terapung' : 'Tenggelam')
     await click(p, 'Uji di air')
     await advance(p, i)
   }

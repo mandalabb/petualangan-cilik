@@ -75,3 +75,38 @@ Suite menguji penyelesaian 15 permainan, hadiah sesi, Markas dan adopsi, pembeli
 Firefox dan WebKit masih belum terverifikasi karena CDN Playwright menolak unduhan dengan HTTP 403. Narasi Indonesia bergantung pada suara lokal browser. Petunjuk dan motivasi selalu tersedia dalam teks. Durasi ronde dapat hilang bila tab ditutup paksa sebelum sesi tercatat. Batas dan PIN perangkat juga mengikuti penyimpanan lokal.
 
 Draft PR #2 menargetkan cabang Alpha v0.1 sebagai baseline review. Build produksi aktif menunggu persetujuan pemilik.
+
+## Alpha v0.3.1
+
+- Color Adventure memakai swatch dari bank soal. Uji computed style memeriksa warna sRGB, perbedaan antar pilihan, serta `background-image: none` sebelum dan sesudah jawaban.
+- Ilmuwan Cilik memakai enam ilustrasi WebP lokal untuk benda yang didefinisikan secara spesifik. Benda tampak sebelum uji, bergerak dengan transform, dan mencapai permukaan atau dasar sesuai hasil. Penjelasan tersedia juga setelah tebakan yang keliru.
+- Dua puluh satu MP3 Indonesia mencakup 15 petunjuk permainan, jawaban tepat, ajakan mencoba lagi, tiga motivasi, dan penyelesaian misi. Rekaman sintetis lokal memakai eSpeak NG. Volume narasi, mute, ducking dan fallback teks tetap tersedia.
+- Audit Chromium memeriksa tangkapan layar kelima wilayah dan 15 permainan. Ilustrasi kecil di pola, ejaan, labirin, belanja, tubuh, pilah sampah dan habitat memakai berkas lokal. Kontrol hasil permainan muat tanpa gulir pada 375×812 dan 320×640.
+- Latar permainan dan hasil diburamkan ketika aset dibuat. Seimbang memakai WebP berskala kecil, bayangan sederhana dan konfeti terbatas. Lite memakai latar polos dan gerakan dekoratif minimal. Kualitas Tinggi mempertahankan bayangan dan dekorasi tambahan. Pilihan mode tersimpan di perangkat.
+- Tombol layar penuh pada beranda, peta, dan permainan mengikuti status Fullscreen API. Mode fokus merapatkan tata letak saat browser menolak atau tidak mendukung API. Perubahan mode tidak memuat ulang permainan.
+- Audio Manager memakai maksimal dua pemutar loop dan satu pemutar MP3 narasi yang digunakan ulang. Listener narasi dilepas saat klip berakhir atau diganti. Loop dan konteks efek dijeda saat halaman disembunyikan.
+- `wrangler.jsonc` mempertahankan konfigurasi Preview dari `a11f483`. Format IndexedDB, backup, dan ID permainan tetap sama.
+
+### Pengujian gabungan
+
+- `npm run check` lulus untuk TypeScript, ESLint, 30 uji unit dan build produksi. Build sekitar 4,24 MiB. Service worker memuat 143 entri precache.
+- Playwright Chromium desktop, tablet, dan mobile mencakup 46 skenario yang berlaku. Suite awal meluluskan 44 dan menemukan dua pengujian yang membaca gerbong sebelum komponen lazy tampil. Pengujian ulang setelah memperbaiki penantian meluluskan keduanya, serta skenario grafis dan fullscreen di build terakhir. Dua uji fullscreen native khusus desktop dilewati pada proyek tablet dan mobile. Mode fokus diuji di ketiga ukuran.
+- Tangkapan layar build gabungan mencakup semua 15 permainan pada 1440×900 dan 375×812, keadaan sebelum/sesudah uji benda, serta layar hasil. Pemeriksaan akhir pada 320×640 memastikan tombol peta, lencana wilayah, dan tombol hasil terlihat.
+- Kelima kategori narasi benar-benar memutar MP3 setelah jaringan diputus. Pengujian reguler juga memeriksa bahwa mute menghentikan audio dan musik kembali ke volume awal setelah narasi.
+- Simulasi pembaruan Alpha v0.3 ke v0.3.1 pada origin yang sama mempertahankan profil dan bintang. Service worker baru dapat diaktifkan melalui tombol pembaruan. Alamat Preview yang berbeda memiliki penyimpanan browser terpisah.
+- Delapan siklus ulang membuka petunjuk, permainan, lalu kembali ke peta. Setelah pengumpulan sampah, jumlah pemutar Audio Manager tetap 3, node DOM tetap 138, dan tidak ada listener pemutaran yang tersisa pada ketiga pemutar di peta. Semua media berhenti ketika halaman ditandai tersembunyi. Ini pemeriksaan terarah, tanpa pengukuran penggunaan memori jangka panjang.
+
+### Profil performa
+
+Playwright dan Chrome DevTools Protocol, Chromium headless, viewport 375×812, DPR 2, throttling CPU 4×, audio dibisukan dan cache jaringan tidak diukur. Setiap variasi menjalankan 20 percobaan Ilmuwan Cilik dengan tebakan keliru yang sama, setelah satu percobaan pemanasan. Berikut median dari tiga pengukuran per variasi. Baseline memakai perbaikan permainan yang sama sebelum optimasi performa.
+
+| Metrik per pengukuran | Baseline | Hanya blur dilepas | Build akhir Seimbang |
+| --- | ---: | ---: | ---: |
+| p95 waktu antar-frame | 33,4 ms | 33,4 ms | 16,8 ms |
+| Frame lebih lama dari 24 ms | 44 | 27 | 8 |
+| Paint pada trace | 358 | 396 | 40 |
+| Layout pada trace | 180 | 198 | 20 |
+| Total waktu RasterTask | 202,3 ms | 266,0 ms | 6,7 ms |
+| Total waktu tugas main thread | 2.508,2 ms | 3.291,7 ms | 2.097,8 ms |
+
+Melepas blur saja mengurangi jumlah frame lambat pada sampel ini, sementara p95 tetap dan waktu raster bervariasi. Penurunan utama terlihat setelah latar statis, animasi transform dan penyederhanaan efek berjalan bersama. Hasil ini membandingkan satu skenario pada mesin cloud. Performa perangkat fisik, iOS, dan penggunaan jangka panjang masih perlu divalidasi.
