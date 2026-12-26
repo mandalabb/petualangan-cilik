@@ -1,0 +1,117 @@
+@import '@fontsource/lilita-one/latin-400.css';
+@font-face {
+  font-family: Nunito;
+  src: url('@fontsource-variable/nunito/files/nunito-latin-wght-normal.woff2') format('woff2');
+  font-weight: 200 1000;
+  font-display: swap;
+}
+:root {
+  --display: 'Lilita One', sans-serif;
+  --body: Nunito, sans-serif;
+  font: 800 18px var(--body);
+  color: #593314;
+  background: #28a695;
+}
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+body,
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+h1,
+h2,
+h3 {
+  font: 400 clamp(28px, 4vw, 40px)/1.06 var(--display);
+  text-wrap: balance;
+}
+h3 {
+  font-size: clamp(22px, 3vw, 30px);
+}
+button,
+select {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.48em;
+  background: linear-gradient(#ffffef, #ffecbb);
+  border: 2px solid #fffce5;
+  color: #61340e;
+  font: 900 18px var(--body);
+  border-radius: 100px;
+  padding: 9px 18px;
+  min-height: 48px;
+  box-shadow:
+    0 4px #bd742c,
+    0 6px 10px #47270140;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition:
+    transform 0.14s,
+    filter 0.14s;
+}
+button svg {
+  stroke-width: 2.7;
+  flex: none;
+}
+button:disabled {
+  cursor: default;
+}
+button.primary {
+  font: 400 23px var(--display);
+  background: linear-gradient(#56bb45, #17824b);
+  border: 3px solid #faffe8;
+  box-shadow:
+    0 4px #0a5934,
+    0 6px 10px #20572e42;
+  color: white;
+  text-shadow: 0 2px #126636;
+  padding: 12px 24px;
+  min-height: 55px;
+}
+button.primary:disabled {
+  filter: grayscale(1);
+  opacity: 0.67;
+}
+@media (hover: hover) {
+  button:enabled:hover {
+    transform: translateY(-2px) scale(1.03);
+    filter: brightness(1.05);
+  }
+}
+button:enabled:active {
+  transform: translateY(3px) scale(0.97);
+}
+:focus-visible {
+  outline: 4px solid #1871ec;
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+[data-reduced='true'] * {
+  animation: none !important;
+  transition: none !important;
+}
+
+html:fullscreen {
+  background: #124f42;
+}
+[data-graphics='lite'] button {
+  box-shadow: 0 2px #a97938;
+}
+[data-graphics='lite'] button:enabled:hover {
+  filter: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    scroll-behavior: auto;
+  }
+}
