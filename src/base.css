@@ -100,3 +100,18 @@ button:enabled:active {
   animation: none !important;
   transition: none !important;
 }
+
+html:fullscreen {
+  background: #124f42;
+}
+[data-graphics='lite'] button {
+  box-shadow: 0 2px #a97938;
+}
+[data-graphics='lite'] button:enabled:hover {
+  filter: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    scroll-behavior: auto;
+  }
+}

@@ -4,7 +4,7 @@ App Core mengatur layar, sesi dan jeda. Profil lokal berisi nama panggilan dan a
 
 Progress Manager memiliki akses eksklusif ke IndexedDB. Data versi lama dimigrasikan sebelum dibaca. Preferensi sederhana disimpan di localStorage. Audio Manager mengatur bunyi dan pelafalan. Parent Dashboard membaca ringkasan serta menyediakan salinan JSON. Offline Manager menyimpan berkas build tanpa koneksi ke server data.
 
-Modul mendatang menggunakan hasil sesi sebagai masukan. Mission System mengevaluasi pencapaian, Inventory System mengelola koleksi, Worksheet Generator menggunakan bank soal secara terpisah dari layar bermain. Ketiganya di luar cakupan Alpha v0.1.
+Di Alpha v0.3, sesi tercatat berdasarkan ID transaksi. Misi serta rekomendasi tingkat memakai riwayat tersebut. Ekonomi virtual, inventaris, aksesori, dan status peliharaan ikut dicadangkan. Worksheet Generator masih direncanakan.
 
 ## Peta berkas
 
@@ -29,7 +29,7 @@ Modul mendatang menggunakan hasil sesi sebagai masukan. Mission System mengevalu
 
 ## Kontrak data
 
-Basis data `petualangan-cilik` versi 1 memiliki object store `profiles` dan kunci `child`. Versi struktur isi JSON terpisah dari versi IndexedDB. Contoh data uji versi 2 berikut memiliki satu capaian.
+Basis data `petualangan-cilik` versi 1 memiliki object store `profiles` dan kunci `child`. Versi struktur isi JSON terpisah dari versi IndexedDB. Contoh data uji versi 2 berikut menggambarkan satu capaian dari Alpha v0.1.
 
 ```json
 {
@@ -40,3 +40,8 @@ Basis data `petualangan-cilik` versi 1 memiliki object store `profiles` dan kunc
 ```
 
 Versi 1 memakai `completions` berupa pasangan ID dan jumlah sesi. Migrasi diproses di memori dan ditulis saat pembaruan berikutnya. Versi asing, ID asing, avatar tidak sah dan nilai penghitung tidak valid ditolak. Impor dibatasi 100.000 byte. Transaksi baca-ubah-tulis tunggal mencegah dua penyelesaian serentak saling menimpa. Kunci `pc-settings` di localStorage berisi preferensi perangkat. Saat memperluas skema, tambahkan migrasi dan contoh data uji sebelum menaikkan versi.
+
+
+Skema v3 membaca v1 dan v2 tanpa mengubah profil atau jumlah bintang lama. Riwayat baru berisi ID sesi, tingkat, durasi, percobaan, bantuan dan hasil. Hadiah disimpan dalam transaksi yang sama dengan sesi, sehingga penyelesaian yang dikirim ulang memakai ID yang sama. Koin atau XP lama tidak direka dari bintang. Panel orang tua menyimpan pengaturan dan PIN lokal melalui preferensi perangkat.
+
+Registry memisahkan ID permainan dari wilayah. Modul permainan dimuat saat dipilih dan berkas build tetap tersedia melalui precache. Audio Manager merutekan musik dan ambience dari manifest, menjalankan efek melalui Web Audio, dan merendahkan musik saat suara pelafalan atau narasi berlangsung.

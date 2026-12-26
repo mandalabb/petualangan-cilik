@@ -3,12 +3,21 @@ import { Volume2 } from 'lucide-react'
 import { useRounds, type GameProps } from '../core/engine'
 import { playWord } from '../core/audio'
 import { Pic } from '../ui/Pic'
+import { chooseOptions } from './random'
 import { Round } from './Round'
 import { quiz, words, sky } from './bank'
 import s from './Games.module.css'
 
 export function English(props: GameProps) {
-  const round = useRounds(() => quiz(words, 4), props)
+  const round = useRounds(
+    () =>
+      quiz(words, 4 + props.level).map((round) =>
+        props.level === 0
+          ? round
+          : { ...round, options: chooseOptions(round.entry, words, 3 + props.level) },
+      ),
+    props,
+  )
   const [fallback, setFallback] = useState(false)
   const { entry, options } = round.item
   const [word, , translation] = entry
@@ -66,7 +75,15 @@ export function English(props: GameProps) {
 }
 
 export function Planets(props: GameProps) {
-  const round = useRounds(() => quiz(sky, sky.length), props)
+  const round = useRounds(
+    () =>
+      quiz(sky, sky.length).map((round) =>
+        props.level === 0
+          ? round
+          : { ...round, options: chooseOptions(round.entry, sky, 3 + props.level) },
+      ),
+    props,
+  )
   const { entry, options } = round.item
   const [name, , clue, fact] = entry
   return (

@@ -1,3 +1,5 @@
+import { regions, type Region } from './worlds'
+import { defaultMix, type Mix } from './audio'
 import { migrate, type Progress } from './progress'
 
 // Read, update and validate in a single transaction, even when two tabs are open.
@@ -48,12 +50,50 @@ export function progressStore(change?: (current?: Progress) => Progress) {
 }
 
 export const limits = [0, 5, 10, 15, 20, 30]
-export type Preferences = { sound: boolean; reduced: boolean; minutes: number }
+export const graphicsModes = {
+  lite: 'Lite',
+  balanced: 'Seimbang',
+  high: 'Kualitas Tinggi',
+} as const
+export type GraphicsMode = keyof typeof graphicsModes
+export type Preferences = Mix & {
+  graphics: GraphicsMode
+  reduced: boolean
+  minutes: number
+  daily: number
+  disabled: Region[]
+  pin: string
+}
 export function preferences(): Preferences {
-  const defaults = { sound: true, reduced: false, minutes: 15 }
+  const defaults: Preferences = {
+    ...defaultMix,
+    graphics: 'balanced',
+    reduced: false,
+    minutes: 15,
+    daily: 0,
+    disabled: [],
+    pin: '',
+  }
   try {
     const value = JSON.parse(localStorage.getItem('pc-settings') ?? '{}')
+    const volume = (key: 'master' | 'music' | 'effects' | 'voice') =>
+      typeof value[key] === 'number' && value[key] >= 0 && value[key] <= 1
+        ? value[key]
+        : defaults[key]
     return {
+      master: volume('master'),
+      music: volume('music'),
+      effects: volume('effects'),
+      voice: volume('voice'),
+      graphics:
+        typeof value.graphics === 'string' && Object.hasOwn(graphicsModes, value.graphics)
+          ? (value.graphics as GraphicsMode)
+          : defaults.graphics,
+      daily: [0, 15, 30, 45, 60].includes(value.daily) ? value.daily : 0,
+      disabled: Array.isArray(value.disabled)
+        ? regions.filter((id) => value.disabled.includes(id))
+        : [],
+      pin: typeof value.pin === 'string' && /^\d{4}$/.test(value.pin) ? value.pin : '',
       sound: value.sound !== false,
       reduced: value.reduced === true,
       minutes: limits.includes(value.minutes) ? value.minutes : defaults.minutes,

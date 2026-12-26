@@ -254,3 +254,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 English word audio synthesized offline with CMU Flite 2.2, voice slt (CMU ARCTIC).
+
+Original illustrated pets generated for Petualangan Cilik. Original background music and ambience generated with Sound. Local English color clips use CMU Flite (slt).
+
+Original object illustrations for Ilmuwan Cilik generated for this project. Indonesian narration synthesized offline from the game's own scripts with eSpeak NG 1.52, Indonesian id+f2 voice. Only the rendered MP3 clips are bundled.

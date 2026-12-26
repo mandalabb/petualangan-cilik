@@ -83,8 +83,10 @@ export const animals = [
   },
 ]
 export const categories = ['Nama', 'Rumah', 'Makanan']
-export function safariRounds() {
-  return categories.map((_, i) => ({
+export function safariRounds(level = 0) {
+  const order = level ? shuffle([0, 1, 2]) : [0, 1, 2]
+  return order.map((i) => ({
+    category: i,
     left: shuffle(animals),
     right: shuffle(animals).map((animal) => ({
       animal,

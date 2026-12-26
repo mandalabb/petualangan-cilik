@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Play, ArrowRight, Check, Star } from 'lucide-react'
-import { avatars, gameIds, worlds, type GameId, type Profile, type Avatar } from '../core/worlds'
+import { avatars, regions, worlds, type Region, type Profile, type Avatar } from '../core/worlds'
 import { Pic } from './Pic'
 import s from './Adventure.module.css'
 
@@ -77,12 +77,12 @@ export function WorldMap({
   open,
   stars,
 }: {
-  open: (id: GameId) => void
-  stars: (id: GameId) => number
+  open: (id: Region) => void
+  stars: (id: Region) => number
 }) {
   return (
     <nav className={s.map} aria-label="Peta petualangan">
-      {gameIds.map((id) => (
+      {regions.map((id) => (
         <button key={id} className={s[id]} onClick={() => open(id)}>
           <span>{worlds[id].name}</span>
           <small>

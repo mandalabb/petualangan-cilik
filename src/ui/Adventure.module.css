@@ -15,7 +15,7 @@
 .welcome img {
   width: 100%;
   display: block;
-  animation: bob 5s ease-in-out infinite;
+  animation: bob 5s ease-in-out 1;
 }
 @keyframes bob {
   50% {
@@ -199,7 +199,7 @@
   }
   .safari {
     left: 31%;
-    top: 88%;
+    top: min(88%, calc(100% - 101px));
   }
 }
 @media (max-height: 480px) and (orientation: landscape) {
@@ -216,4 +216,12 @@
     padding: 0.3em 0.65em;
     min-height: 38px;
   }
+}
+
+:global([data-graphics='high']) .welcome img {
+  animation-iteration-count: infinite;
+}
+:global([data-graphics='lite']) .welcome :is(h1, img) {
+  animation: none;
+  filter: none;
 }

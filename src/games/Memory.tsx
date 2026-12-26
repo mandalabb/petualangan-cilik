@@ -2,14 +2,15 @@ import { useEffect, useState } from 'react'
 import { Gem } from 'lucide-react'
 import { makeDeck } from './bank'
 import { Pic } from '../ui/Pic'
-import { pop } from '../core/audio'
+import { answerSound, effect } from '../core/audio'
 import type { GameProps } from '../core/engine'
 import s from './Games.module.css'
 
-export function Memory({ level, sound, finish, paused }: GameProps) {
+export function Memory({ level, sound, finish, paused, attempt }: GameProps) {
   const [deck] = useState(() => makeDeck(level))
   const [open, setOpen] = useState<number[]>([])
   const [matched, setMatched] = useState<number[]>([])
+  const [missed, setMissed] = useState<string[]>([])
   const done = matched.length === deck.length
   useEffect(() => {
     if (paused || open.length !== 2) return
@@ -18,11 +19,20 @@ export function Memory({ level, sound, finish, paused }: GameProps) {
   }, [paused, open])
   function flip(index: number) {
     if (open.length === 2 || matched.includes(index) || open.includes(index)) return
+    if (sound) effect('card')
     if (open.length === 1 && deck[open[0]] === deck[index]) {
+      attempt?.(true, !missed.includes(deck[index]))
       setMatched([...matched, ...open, index])
-      if (sound) pop()
+      if (sound) answerSound(true)
       setOpen([])
-    } else setOpen([...open, index])
+    } else {
+      if (open.length) {
+        attempt?.(false, false)
+        setMissed([...missed, deck[open[0]], deck[index]])
+        if (sound) answerSound(false)
+      }
+      setOpen([...open, index])
+    }
   }
   return (
     <>

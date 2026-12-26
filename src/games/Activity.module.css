@@ -1,0 +1,89 @@
+.actions,
+.sequence {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.sequence {
+  font-size: clamp(20px, 5vw, 32px);
+  padding: 8px;
+  color: #353012;
+}
+.sequence b {
+  min-width: 38px;
+  padding: 4px 6px;
+  background: #ffd67d;
+  border: 2px solid #ad7430;
+  border-radius: 12px;
+}
+.actions [aria-pressed='true'] {
+  background: #e6ffc3;
+  border-color: #458c43;
+  color: #24470b;
+}
+.swatch {
+  min-width: 60px;
+  min-height: 60px;
+  background-image: none;
+  border: 2px solid #362c1d;
+}
+.drop {
+  border: 2px dashed #a77939;
+  background: #fff1c5;
+  font-size: 0.85rem;
+}
+.tank {
+  height: 174px;
+  width: min(212px, 100%);
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px 12px 30px 30px;
+  border: 3px solid #74afb9;
+  background: linear-gradient(#fff7e1 43%, #96e5ee 43%, #429dc1);
+}
+.tank img {
+  position: absolute;
+  top: 1px;
+  left: 50%;
+  transform: translate(-50%, var(--fall, 0px));
+  object-fit: contain;
+  filter: drop-shadow(0 2px 2px #153c5560);
+}
+.tank[data-position='surface'] img {
+  --fall: 51px;
+  animation: drop-object 0.65s ease-out;
+}
+.tank[data-position='bottom'] img {
+  --fall: 95px;
+  animation: drop-object 0.65s ease-in;
+}
+@keyframes drop-object {
+  from {
+    transform: translate(-50%, 0);
+  }
+  to {
+    transform: translate(-50%, var(--fall));
+  }
+}
+.maze {
+  display: grid;
+  width: min(100%, 300px);
+  gap: 3px;
+}
+.maze > span {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  background: #356f4d;
+  border-radius: 5px;
+  font-size: clamp(15px, 5vw, 31px);
+}
+.maze [data-path='true'] {
+  background: #ffe8ac;
+}
+
+:global([data-graphics='lite']) .tank img {
+  filter: none;
+}

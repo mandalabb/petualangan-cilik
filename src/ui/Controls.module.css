@@ -16,7 +16,6 @@
 }
 .modal::backdrop {
   background: #062d2b80;
-  backdrop-filter: blur(5px);
 }
 .close {
   position: absolute;
@@ -103,4 +102,23 @@
   .progress {
     font-size: 14px;
   }
+}
+.parentRegions {
+  display: grid;
+  gap: 6px;
+  text-align: left;
+  width: 100%;
+}
+.content input[type='password'],
+.content input[type='range'] {
+  max-width: 100%;
+  padding: 6px;
+}
+.content summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+.content details ol {
+  padding-left: 25px;
+  text-align: left;
 }

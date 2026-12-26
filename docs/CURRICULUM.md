@@ -19,3 +19,18 @@ Bintang menandai sesi tuntas. Hindari menyimpulkan tingkat penguasaan materi han
 | Listen and Find | Empat dari 12 kata benda acak bertema satwa, makanan, benda dan tumbuhan | Ulangi bunyi atau baca kata. Terjemahan membantu setelah anak mencoba |
 | Tebak Planet | Enam petunjuk tentang Matahari, Bulan, Bumi, Mars, Jupiter dan Saturnus | Bedakan bintang, satelit alami dan planet lewat fakta setelah jawaban benar |
 | Safari Nusantara | Sembilan pasangan dalam tiga tahap untuk orangutan, harimau sumatra dan penyu hijau | Nama, tempat hidup dan contoh makanan. Satu contoh tidak mewakili seluruh pola makan satwa |
+
+## Tambahan Alpha v0.3
+
+| Permainan | Latihan |
+| --- | --- |
+| Kereta Angka | Isi bagian kosong pada urutan naik atau turun |
+| Misi Belanja | Jumlahkan koin virtual untuk membayar barang |
+| Labirin Kelinci | Rencanakan langkah pada petak yang dapat dilalui |
+| Pola Rahasia | Temukan unit berulang dan lanjutkan pola |
+| Word Builder | Susun huruf dari isyarat gambar dan kata Indonesia |
+| Color Adventure | Cocokkan warna dengan kata Inggris tertulis atau audio |
+| Tubuhku | Pasangkan indra dengan aktivitas yang sesuai |
+| Ilmuwan Cilik | Prediksi lalu amati benda terapung atau tenggelam |
+| Pahlawan Lingkungan | Kelompokkan contoh sampah bersih menurut kategori |
+| Rumah Satwa | Pasangkan satwa dengan contoh habitat |

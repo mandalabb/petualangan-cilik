@@ -1,6 +1,6 @@
-# Petualangan Cilik · Alpha v0.1
+# Petualangan Cilik · Alpha v0.3.1
 
-Petualangan belajar berbahasa Indonesia untuk satu anak usia 6–7 tahun. Lima permainan singkat di Hutan Nusantara, dengan profil lokal, bintang, jeda dan ringkasan untuk orang tua.
+Petualangan belajar berbahasa Indonesia untuk satu anak usia 6–7 tahun. Lima wilayah dan 15 permainan singkat, dengan misi, Markas Petualang, dan ringkasan untuk orang tua.
 
 Baca [status dan hasil uji](docs/STATUS.md), [arsitektur](docs/ARCHITECTURE.md), [desain](docs/GAME_DESIGN.md), [kurikulum](docs/CURRICULUM.md) dan [rencana](docs/ROADMAP.md).
 
@@ -15,7 +15,7 @@ npm ci
 npm run dev
 ```
 
-Buka alamat lokal yang dicetak Vite. Ketuk **Mulai Main**, masukkan nama panggilan, pilih avatar dan buka salah satu wilayah. Untuk mengubah profil, ketuk avatar di peta. Setiap sesi yang dituntaskan dengan tombol **Selesai** memberi satu bintang. Keluar di tengah ronde tidak mengurangi bintang.
+Buka alamat lokal yang dicetak Vite. Ketuk **Mulai Main**, masukkan nama panggilan, pilih avatar dan buka salah satu wilayah. Untuk mengubah profil, ketuk avatar di peta. Pilih permainan dan tingkat latihan di panel wilayah. Sesi yang dituntaskan dengan tombol **Selesai** memberi satu bintang, tiga koin, dan 10 XP. Keluar di tengah ronde tidak mengurangi bintang.
 
 ## Pengujian dan mode offline
 
@@ -31,12 +31,22 @@ npm run preview
 - Untuk mencoba PWA, gunakan build produksi melalui preview di localhost atau HTTPS. Buka saat terhubung lalu tunggu service worker aktif. Putuskan koneksi dan muat ulang di alamat yang sama. Mode dev tidak memasang service worker. Dukungan pemasangan ke layar utama mengikuti browser.
 - `wrangler.jsonc` menunjuk ke `dist/` untuk Cloudflare Workers Static Assets. Build hanya menyiapkan berkas lokal.
 
+Untuk menguji Firefox dan WebKit pada lingkungan yang memiliki kedua browser Playwright, jalankan `npx playwright install firefox webkit` lalu `PLAYWRIGHT_CROSS_BROWSER=1 npm run e2e`.
+
 ## Untuk orang tua
 
-- Buka **Orang Tua** dari layar pembuka atau ikon keluarga di peta. Ringkasan menampilkan sesi tuntas dan bintang tiap permainan. Atur jeda otomatis dari sini atau lewat **Pengaturan**. Jeda merupakan pengingat yang dapat dilanjutkan anak. Tidak ada PIN atau batas harian.
-- **Cadangkan** menghasilkan JSON berisi nama panggilan, avatar dan hasil sesi. Simpan di tempat pribadi. Untuk berpindah perangkat, pilih **Pulihkan**, cek profil serta jumlah bintang, lalu konfirmasikan. Pemulihan mengganti seluruh profil lokal. Simpan cadangan terbaru sebelum mengganti.
-- Progres terikat pada browser, perangkat dan alamat aplikasi, termasuk port. Membersihkan data situs bisa menghapusnya. Bila IndexedDB tidak dapat dibuka, aplikasi memberi peringatan dan tetap mendukung ekspor selama sesi tersebut. Pengaturan suara, gerak dan jeda disimpan terpisah dari cadangan.
-- Audio kosakata sintetis dibundel untuk penggunaan offline. Ketuk tombol suara jika pemutaran otomatis dibatasi. Teks tetap tersedia. Tidak ada login, iklan, analitik, atau pengiriman progres ke server.
+- Buka **Orang Tua** dari layar pembuka atau ikon keluarga di peta. Ringkasan mencakup waktu aktif, sesi, riwayat, ketepatan jawaban pertama dan seluruh percobaan, serta saran tingkat. Orang tua dapat mengatur wilayah, jeda sesi, batas harian, dan PIN lokal opsional. Waktu dihitung dari sesi selesai atau sesi yang ditutup melalui tombol kembali ke peta. Menutup tab saat bermain dapat menghilangkan waktu ronde aktif. Statistik bukan penilaian akademik.
+- **Cadangkan** menghasilkan JSON berisi nama panggilan, avatar, hasil sesi, misi, inventaris dan peliharaan. Simpan di tempat pribadi. Untuk berpindah perangkat, pilih **Pulihkan**, cek profil serta jumlah bintang, lalu konfirmasikan. Pemulihan mengganti seluruh profil lokal. Simpan cadangan terbaru sebelum mengganti.
+- Progres terikat pada browser, perangkat dan alamat aplikasi, termasuk port. Membersihkan data situs bisa menghapusnya. Bila IndexedDB tidak dapat dibuka, aplikasi memberi peringatan dan tetap mendukung ekspor selama sesi tersebut. Pengaturan suara, gerak, PIN dan batas disimpan terpisah dari cadangan.
+- Kosakata Inggris dibundel untuk penggunaan offline. Narasi bahasa Indonesia diputar dari MP3 lokal. Petunjuk dan umpan balik tetap tersedia dalam teks. Ketuk tombol suara jika pemutaran otomatis dibatasi. Tidak ada login, iklan, analitik, atau pengiriman progres ke server.
+
+## Tampilan saat bermain
+
+Pilih Lite, Seimbang, atau Kualitas Tinggi di **Pengaturan**. Seimbang adalah mode awal. Tombol layar penuh tersedia dari beranda, peta, dan permainan. Jika browser tidak mendukungnya, mode fokus mengurangi ruang kosong dan bilah browser dapat tetap terlihat. Gunakan tombol yang sama atau Escape untuk keluar.
+
+## Markas dan misi
+
+Ketuk **Markas Petualang** di peta untuk membuka album, beli dekorasi dengan koin virtual, pasang aksesori, atau rawat peliharaan. Peliharaan tidak kehilangan progres saat ditinggal. Buka **Misi** untuk melihat target dan menukar hadiah yang sudah diperoleh.
 
 ## Aset
 
